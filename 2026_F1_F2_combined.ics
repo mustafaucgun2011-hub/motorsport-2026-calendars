@@ -1,0 +1,1060 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bossman Motorsport 2026//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:F1+F2 2026 (combined weekends)
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:13edcd53-2f25-4204-926d-0dca4ad5212f
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Australian GP — FP1
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260306
+DTEND;VALUE=DATE:20260307
+END:VEVENT
+BEGIN:VEVENT
+UID:ba20c675-d16b-4755-aa33-1bd0cc7cfe81
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Australian GP — FP2
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260306
+DTEND;VALUE=DATE:20260307
+END:VEVENT
+BEGIN:VEVENT
+UID:7196bd98-ed70-42d9-8c30-c0e601514e6f
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Australian GP — FP3
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260307
+DTEND;VALUE=DATE:20260308
+END:VEVENT
+BEGIN:VEVENT
+UID:e153ab57-bc70-41f2-8f0e-2b6a408947ee
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Australian GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260307
+DTEND;VALUE=DATE:20260308
+END:VEVENT
+BEGIN:VEVENT
+UID:9809c1e7-7697-480c-ad74-2f5b1b9d1cf9
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Australian GP — Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260308
+DTEND;VALUE=DATE:20260309
+END:VEVENT
+BEGIN:VEVENT
+UID:d0dce4a4-1f0e-4abf-9dbd-dae6318c7530
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Australian GP — Practice
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260306
+DTEND;VALUE=DATE:20260307
+END:VEVENT
+BEGIN:VEVENT
+UID:bd695a9a-4e54-42c7-a4d0-44e3bb1bda31
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Australian GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260306
+DTEND;VALUE=DATE:20260307
+END:VEVENT
+BEGIN:VEVENT
+UID:84d54c86-0766-4735-9dba-ea341e4c7a5f
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Australian GP — Sprint Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260307
+DTEND;VALUE=DATE:20260308
+END:VEVENT
+BEGIN:VEVENT
+UID:9c55d97e-479d-4e56-a9b9-bb87ceae650f
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Australian GP — Feature Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260308
+DTEND;VALUE=DATE:20260309
+END:VEVENT
+BEGIN:VEVENT
+UID:3aff6055-70c4-4ddb-88ff-50ca57bc28ed
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Bahrain GP — FP1
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260411
+END:VEVENT
+BEGIN:VEVENT
+UID:4dc3d6ca-e13c-47b0-9d9f-807683d353db
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Bahrain GP — FP2
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260411
+END:VEVENT
+BEGIN:VEVENT
+UID:04212bd0-e78f-461e-b43a-793494710896
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Bahrain GP — FP3
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260411
+DTEND;VALUE=DATE:20260412
+END:VEVENT
+BEGIN:VEVENT
+UID:af4a4bb4-a961-4c15-a5ee-89796209047a
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Bahrain GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260411
+DTEND;VALUE=DATE:20260412
+END:VEVENT
+BEGIN:VEVENT
+UID:5c96fe3f-8345-4eda-bf17-7619a437f6e7
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Bahrain GP — Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260412
+DTEND;VALUE=DATE:20260413
+END:VEVENT
+BEGIN:VEVENT
+UID:2a96c477-3060-436a-8a5e-edba782dce87
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Bahrain GP — Practice
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260411
+END:VEVENT
+BEGIN:VEVENT
+UID:2a57e78e-8fa8-4a1f-af45-349c067aaadc
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Bahrain GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260411
+END:VEVENT
+BEGIN:VEVENT
+UID:aac0ea01-f088-4336-a93d-6034ab89546f
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Bahrain GP — Sprint Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260411
+DTEND;VALUE=DATE:20260412
+END:VEVENT
+BEGIN:VEVENT
+UID:38a161fb-4600-4a86-a7ab-c051b016e969
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Bahrain GP — Feature Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260412
+DTEND;VALUE=DATE:20260413
+END:VEVENT
+BEGIN:VEVENT
+UID:1d750fea-0c63-448d-84d6-7775ffa275a0
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Saudi Arabian GP — FP1
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260417
+DTEND;VALUE=DATE:20260418
+END:VEVENT
+BEGIN:VEVENT
+UID:5ec81662-e0b1-456b-adc7-effd1b8bbedc
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Saudi Arabian GP — FP2
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260417
+DTEND;VALUE=DATE:20260418
+END:VEVENT
+BEGIN:VEVENT
+UID:33a9736a-407c-4c8b-ab2c-0f7bc3db8d92
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Saudi Arabian GP — FP3
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260418
+DTEND;VALUE=DATE:20260419
+END:VEVENT
+BEGIN:VEVENT
+UID:bf7d9e08-9c0e-40f3-97a3-7fb16023b1ec
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Saudi Arabian GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260418
+DTEND;VALUE=DATE:20260419
+END:VEVENT
+BEGIN:VEVENT
+UID:bc48ba5f-6c3c-4339-a274-78009d9c9044
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Saudi Arabian GP — Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260419
+DTEND;VALUE=DATE:20260420
+END:VEVENT
+BEGIN:VEVENT
+UID:b9ea62d9-46fc-4b03-9dc6-e435459578dc
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Saudi Arabian GP — Practice
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260417
+DTEND;VALUE=DATE:20260418
+END:VEVENT
+BEGIN:VEVENT
+UID:8ad96277-2656-4abf-b4e0-5c28a9ef2229
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Saudi Arabian GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260417
+DTEND;VALUE=DATE:20260418
+END:VEVENT
+BEGIN:VEVENT
+UID:23a9962e-c073-451a-9a08-cc3f784b7bff
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Saudi Arabian GP — Sprint Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260418
+DTEND;VALUE=DATE:20260419
+END:VEVENT
+BEGIN:VEVENT
+UID:ab2a8194-bca8-4fad-b4e4-ee8e0c6492ed
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Saudi Arabian GP — Feature Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260419
+DTEND;VALUE=DATE:20260420
+END:VEVENT
+BEGIN:VEVENT
+UID:72a4d873-2afd-4b65-9d69-3309ba7f8655
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Monaco GP — FP1
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260605
+DTEND;VALUE=DATE:20260606
+END:VEVENT
+BEGIN:VEVENT
+UID:7d9e139c-f04b-4fb6-ad12-aabcf55fb237
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Monaco GP — FP2
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260605
+DTEND;VALUE=DATE:20260606
+END:VEVENT
+BEGIN:VEVENT
+UID:87c136dd-d83d-4266-b5a7-3aa31f4fcff1
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Monaco GP — FP3
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260606
+DTEND;VALUE=DATE:20260607
+END:VEVENT
+BEGIN:VEVENT
+UID:1cef3570-71b5-407b-8f0d-65886c3c7c94
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Monaco GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260606
+DTEND;VALUE=DATE:20260607
+END:VEVENT
+BEGIN:VEVENT
+UID:93462043-2f30-481e-93e1-7ab4f259cf1b
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Monaco GP — Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260607
+DTEND;VALUE=DATE:20260608
+END:VEVENT
+BEGIN:VEVENT
+UID:203dc8dd-f91f-4571-8986-91fd9732e644
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Monaco GP — Practice
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260605
+DTEND;VALUE=DATE:20260606
+END:VEVENT
+BEGIN:VEVENT
+UID:4e25d2d1-999b-4939-9304-4f32878882f0
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Monaco GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260605
+DTEND;VALUE=DATE:20260606
+END:VEVENT
+BEGIN:VEVENT
+UID:0b076cfb-07f5-4ac4-b9f5-4414cf5c3af1
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Monaco GP — Sprint Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260606
+DTEND;VALUE=DATE:20260607
+END:VEVENT
+BEGIN:VEVENT
+UID:82d37430-6d9f-4882-a752-8f4a1c2e3af4
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Monaco GP — Feature Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260607
+DTEND;VALUE=DATE:20260608
+END:VEVENT
+BEGIN:VEVENT
+UID:3b04fdf6-ab64-4d44-bf71-83792cd0334d
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Barcelona-Catalunya GP — FP1
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260612
+DTEND;VALUE=DATE:20260613
+END:VEVENT
+BEGIN:VEVENT
+UID:2ed28f0e-f5c2-4268-bc58-e84f03b47c5b
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Barcelona-Catalunya GP — FP2
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260612
+DTEND;VALUE=DATE:20260613
+END:VEVENT
+BEGIN:VEVENT
+UID:683fe1d8-6d8e-4dbf-b44b-a143536447ce
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Barcelona-Catalunya GP — FP3
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260613
+DTEND;VALUE=DATE:20260614
+END:VEVENT
+BEGIN:VEVENT
+UID:f8748412-fa98-44e4-9d0a-7b8315e72d53
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Barcelona-Catalunya GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260613
+DTEND;VALUE=DATE:20260614
+END:VEVENT
+BEGIN:VEVENT
+UID:4ba3e79e-98a2-4def-b568-d86a996c4eb3
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Barcelona-Catalunya GP — Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260614
+DTEND;VALUE=DATE:20260615
+END:VEVENT
+BEGIN:VEVENT
+UID:0f7e3aa3-9dae-453d-8800-887f2398eba4
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Barcelona-Catalunya GP — Practice
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260612
+DTEND;VALUE=DATE:20260613
+END:VEVENT
+BEGIN:VEVENT
+UID:ef786c81-cdd8-4f6a-b9e9-f5eb025f5b94
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Barcelona-Catalunya GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260612
+DTEND;VALUE=DATE:20260613
+END:VEVENT
+BEGIN:VEVENT
+UID:38cfa6b0-936e-46c7-b929-1f7ff2a0124c
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Barcelona-Catalunya GP — Sprint Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260613
+DTEND;VALUE=DATE:20260614
+END:VEVENT
+BEGIN:VEVENT
+UID:22a373db-edc6-4c6d-9ce8-0f25d2388938
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Barcelona-Catalunya GP — Feature Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260614
+DTEND;VALUE=DATE:20260615
+END:VEVENT
+BEGIN:VEVENT
+UID:97ef2323-5be6-4caf-b747-2c835fcfee28
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Austrian GP — FP1
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260626
+DTEND;VALUE=DATE:20260627
+END:VEVENT
+BEGIN:VEVENT
+UID:b0b9ecc2-ceea-45b0-9f1d-ba723199162e
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Austrian GP — FP2
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260626
+DTEND;VALUE=DATE:20260627
+END:VEVENT
+BEGIN:VEVENT
+UID:e97a6b64-ea4b-49f9-a401-00d8457aeedf
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Austrian GP — FP3
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260627
+DTEND;VALUE=DATE:20260628
+END:VEVENT
+BEGIN:VEVENT
+UID:548a7702-e0ad-42b3-a97d-76da8e2a303b
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Austrian GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260627
+DTEND;VALUE=DATE:20260628
+END:VEVENT
+BEGIN:VEVENT
+UID:b831d9cb-b6a8-4315-83e8-3d24e6738183
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Austrian GP — Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260628
+DTEND;VALUE=DATE:20260629
+END:VEVENT
+BEGIN:VEVENT
+UID:b002dcb1-8bdd-4013-9990-45442beb4eec
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Austrian GP — Practice
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260626
+DTEND;VALUE=DATE:20260627
+END:VEVENT
+BEGIN:VEVENT
+UID:b50d5592-627f-4478-9e23-d5a5d97e3bf5
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Austrian GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260626
+DTEND;VALUE=DATE:20260627
+END:VEVENT
+BEGIN:VEVENT
+UID:b9ee00ef-008e-4af2-8b31-1f45e01a1f4d
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Austrian GP — Sprint Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260627
+DTEND;VALUE=DATE:20260628
+END:VEVENT
+BEGIN:VEVENT
+UID:31ff99e2-1316-4a79-9338-2b1aa7f8bc29
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Austrian GP — Feature Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260628
+DTEND;VALUE=DATE:20260629
+END:VEVENT
+BEGIN:VEVENT
+UID:73ecf73d-1463-4887-8389-5602392870fe
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — British GP — FP1
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260703
+DTEND;VALUE=DATE:20260704
+END:VEVENT
+BEGIN:VEVENT
+UID:8a566f85-c7e3-4c4e-8ca0-bf27dc2367cf
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — British GP — FP2
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260703
+DTEND;VALUE=DATE:20260704
+END:VEVENT
+BEGIN:VEVENT
+UID:2ef65996-6999-4a34-9370-121d99215353
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — British GP — FP3
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260704
+DTEND;VALUE=DATE:20260705
+END:VEVENT
+BEGIN:VEVENT
+UID:87a7b0c1-bfe2-4fa5-a07c-c0535dda0de7
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — British GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260704
+DTEND;VALUE=DATE:20260705
+END:VEVENT
+BEGIN:VEVENT
+UID:4532cc37-1772-41b6-b5d1-85442866e0b0
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — British GP — Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260705
+DTEND;VALUE=DATE:20260706
+END:VEVENT
+BEGIN:VEVENT
+UID:f1d46e1b-db7e-405f-a572-02ec7215eb88
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — British GP — Practice
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260703
+DTEND;VALUE=DATE:20260704
+END:VEVENT
+BEGIN:VEVENT
+UID:1eaa5c62-4c92-4dc0-b2f7-52a155f70a66
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — British GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260703
+DTEND;VALUE=DATE:20260704
+END:VEVENT
+BEGIN:VEVENT
+UID:da34edba-5729-42fc-997c-5934bdb88175
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — British GP — Sprint Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260704
+DTEND;VALUE=DATE:20260705
+END:VEVENT
+BEGIN:VEVENT
+UID:b5b10ea8-3865-45dc-8ad6-47b5770e5383
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — British GP — Feature Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260705
+DTEND;VALUE=DATE:20260706
+END:VEVENT
+BEGIN:VEVENT
+UID:75c4825c-b2a9-45d7-8b69-e52164651c8c
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Belgian GP (Spa) — FP1
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260717
+DTEND;VALUE=DATE:20260718
+END:VEVENT
+BEGIN:VEVENT
+UID:4b94d066-d9b2-4ed0-ad23-23ba3193a507
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Belgian GP (Spa) — FP2
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260717
+DTEND;VALUE=DATE:20260718
+END:VEVENT
+BEGIN:VEVENT
+UID:43a767e6-d4bf-4a2c-8f48-7a0af1f8cde4
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Belgian GP (Spa) — FP3
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260718
+DTEND;VALUE=DATE:20260719
+END:VEVENT
+BEGIN:VEVENT
+UID:92d73ae1-57f4-4782-9e56-1a0c6ffa89c5
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Belgian GP (Spa) — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260718
+DTEND;VALUE=DATE:20260719
+END:VEVENT
+BEGIN:VEVENT
+UID:a6caeafd-ad09-4483-a965-b3abf442a613
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Belgian GP (Spa) — Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260719
+DTEND;VALUE=DATE:20260720
+END:VEVENT
+BEGIN:VEVENT
+UID:eae85189-df5f-4bc2-a0fe-0798e0db94a5
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Belgian GP (Spa) — Practice
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260717
+DTEND;VALUE=DATE:20260718
+END:VEVENT
+BEGIN:VEVENT
+UID:8f659f0f-ee41-4f9d-9266-c2f1f6751026
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Belgian GP (Spa) — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260717
+DTEND;VALUE=DATE:20260718
+END:VEVENT
+BEGIN:VEVENT
+UID:4224fb88-e6d6-47e5-b962-3eb46cb8d845
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Belgian GP (Spa) — Sprint Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260718
+DTEND;VALUE=DATE:20260719
+END:VEVENT
+BEGIN:VEVENT
+UID:3f5622e3-456b-4dcb-b98c-b793eea4f2d7
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Belgian GP (Spa) — Feature Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260719
+DTEND;VALUE=DATE:20260720
+END:VEVENT
+BEGIN:VEVENT
+UID:cb34877e-0f3d-4a46-be58-55f5dbc72e75
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Hungarian GP — FP1
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260724
+DTEND;VALUE=DATE:20260725
+END:VEVENT
+BEGIN:VEVENT
+UID:afa3543a-7044-42d1-8506-c48628c39ffb
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Hungarian GP — FP2
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260724
+DTEND;VALUE=DATE:20260725
+END:VEVENT
+BEGIN:VEVENT
+UID:ff5fcdf4-8cb8-4b07-8fb8-b9c02cf78431
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Hungarian GP — FP3
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260725
+DTEND;VALUE=DATE:20260726
+END:VEVENT
+BEGIN:VEVENT
+UID:76ce9532-643e-4459-88d8-129297f533c7
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Hungarian GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260725
+DTEND;VALUE=DATE:20260726
+END:VEVENT
+BEGIN:VEVENT
+UID:2e03a30a-6c2d-4766-aa35-6c39252388f2
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Hungarian GP — Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260726
+DTEND;VALUE=DATE:20260727
+END:VEVENT
+BEGIN:VEVENT
+UID:adbcb03e-341f-4f75-b8c2-b7762e4ec435
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Hungarian GP — Practice
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260724
+DTEND;VALUE=DATE:20260725
+END:VEVENT
+BEGIN:VEVENT
+UID:8b11601b-b298-465a-9a16-dcd6bfba5804
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Hungarian GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260724
+DTEND;VALUE=DATE:20260725
+END:VEVENT
+BEGIN:VEVENT
+UID:f5a0af0e-85bc-4c80-a3cc-d4430d34948a
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Hungarian GP — Sprint Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260725
+DTEND;VALUE=DATE:20260726
+END:VEVENT
+BEGIN:VEVENT
+UID:d799281f-27d3-491d-9985-1558723d6c72
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Hungarian GP — Feature Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260726
+DTEND;VALUE=DATE:20260727
+END:VEVENT
+BEGIN:VEVENT
+UID:12c30151-4d3d-41b0-b4de-99d9e04edacf
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Italian GP (Monza) — FP1
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260904
+DTEND;VALUE=DATE:20260905
+END:VEVENT
+BEGIN:VEVENT
+UID:56339d6e-d4a1-418f-a33a-8a36afad7c25
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Italian GP (Monza) — FP2
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260904
+DTEND;VALUE=DATE:20260905
+END:VEVENT
+BEGIN:VEVENT
+UID:3539c134-573c-4511-b01e-2daea7e24231
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Italian GP (Monza) — FP3
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260905
+DTEND;VALUE=DATE:20260906
+END:VEVENT
+BEGIN:VEVENT
+UID:050d2b41-5730-40c4-b093-131529ba319d
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Italian GP (Monza) — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260905
+DTEND;VALUE=DATE:20260906
+END:VEVENT
+BEGIN:VEVENT
+UID:e73cff5a-6e3e-4f21-a252-3daac98df43a
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Italian GP (Monza) — Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260906
+DTEND;VALUE=DATE:20260907
+END:VEVENT
+BEGIN:VEVENT
+UID:58565f25-302d-4d03-8053-c696c2185963
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Italian GP (Monza) — Practice
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260904
+DTEND;VALUE=DATE:20260905
+END:VEVENT
+BEGIN:VEVENT
+UID:da22fda8-62f0-4916-a4c1-1ba2eb15dfaf
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Italian GP (Monza) — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260904
+DTEND;VALUE=DATE:20260905
+END:VEVENT
+BEGIN:VEVENT
+UID:21e1a149-15b2-4207-8095-abac8d729cab
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Italian GP (Monza) — Sprint Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260905
+DTEND;VALUE=DATE:20260906
+END:VEVENT
+BEGIN:VEVENT
+UID:7fb4035b-adb8-4ea6-8123-bbaaa3143432
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Italian GP (Monza) — Feature Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260906
+DTEND;VALUE=DATE:20260907
+END:VEVENT
+BEGIN:VEVENT
+UID:b1a9b5a8-ff47-4560-92f5-86d068be69d5
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Spanish GP (Madrid) — FP1
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260912
+END:VEVENT
+BEGIN:VEVENT
+UID:bdc8c743-72af-46fc-a14c-98021fec3dbf
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Spanish GP (Madrid) — FP2
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260912
+END:VEVENT
+BEGIN:VEVENT
+UID:31c8f023-5878-415b-9fef-f9cdb7144d0b
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Spanish GP (Madrid) — FP3
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260913
+END:VEVENT
+BEGIN:VEVENT
+UID:d4a85af3-662a-4fb7-aca7-e83ab311d84f
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Spanish GP (Madrid) — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260913
+END:VEVENT
+BEGIN:VEVENT
+UID:7212bf88-20d7-4ab3-9ac8-3aaac432a18b
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Spanish GP (Madrid) — Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260913
+DTEND;VALUE=DATE:20260914
+END:VEVENT
+BEGIN:VEVENT
+UID:b847f937-c560-4cf3-b728-bb0d26066307
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Spanish GP (Madrid) — Practice
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260912
+END:VEVENT
+BEGIN:VEVENT
+UID:5b773e93-da54-4060-a97e-818a1a9db744
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Spanish GP (Madrid) — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260912
+END:VEVENT
+BEGIN:VEVENT
+UID:1708f754-eb49-4114-b37f-99dcd6470371
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Spanish GP (Madrid) — Sprint Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260913
+END:VEVENT
+BEGIN:VEVENT
+UID:d30d9aeb-e9e0-4461-ae81-d3079f2ca89d
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Spanish GP (Madrid) — Feature Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260913
+DTEND;VALUE=DATE:20260914
+END:VEVENT
+BEGIN:VEVENT
+UID:ce3c43b7-8b68-495d-b002-eaf786586a74
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Qatar GP — FP1
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+END:VEVENT
+BEGIN:VEVENT
+UID:0838f691-f7e6-4f34-be95-3f313cb9c295
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Qatar GP — FP2
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+END:VEVENT
+BEGIN:VEVENT
+UID:cf3c7548-b6be-47a7-854a-663bd7987982
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Qatar GP — FP3
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+END:VEVENT
+BEGIN:VEVENT
+UID:d0feadfe-1c01-4701-8454-f8f7718faa93
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Qatar GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+END:VEVENT
+BEGIN:VEVENT
+UID:f5e5546f-af62-4c69-aefc-28e238fab04f
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Qatar GP — Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+END:VEVENT
+BEGIN:VEVENT
+UID:4bd5e894-fe7f-4f4a-a966-dc11fae71a75
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Qatar GP — Practice
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+END:VEVENT
+BEGIN:VEVENT
+UID:743d0cb6-f4c7-48d2-adcf-3a2bd6c09da6
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Qatar GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+END:VEVENT
+BEGIN:VEVENT
+UID:b85853d9-776a-4fc3-95d3-a560452dabc0
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Qatar GP — Sprint Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+END:VEVENT
+BEGIN:VEVENT
+UID:1fb0e5b8-58ff-4b56-aa94-6441f9f28f03
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Qatar GP — Feature Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+END:VEVENT
+BEGIN:VEVENT
+UID:403dd793-12da-4302-81c3-81fa3d8fecae
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Abu Dhabi GP — FP1
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+END:VEVENT
+BEGIN:VEVENT
+UID:da0f369d-73fa-4ca8-9281-408c6dc766de
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Abu Dhabi GP — FP2
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+END:VEVENT
+BEGIN:VEVENT
+UID:c02c84cf-6cfd-4493-9bf1-7fc45bfff0f3
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Abu Dhabi GP — FP3
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+END:VEVENT
+BEGIN:VEVENT
+UID:131e1b81-3306-493f-8937-9dd04fdd5525
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Abu Dhabi GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+END:VEVENT
+BEGIN:VEVENT
+UID:cae87b73-a5b8-4ca1-855a-de567a27ea76
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Abu Dhabi GP — Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+END:VEVENT
+BEGIN:VEVENT
+UID:061af685-2bf8-4522-bad9-e18196a7df8b
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Abu Dhabi GP — Practice
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+END:VEVENT
+BEGIN:VEVENT
+UID:95357e07-3d59-43cd-9bfa-c4d95923d08c
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Abu Dhabi GP — Qualifying
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+END:VEVENT
+BEGIN:VEVENT
+UID:31f49c40-cc98-4bed-b084-5d8a7507fa52
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Abu Dhabi GP — Sprint Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+END:VEVENT
+BEGIN:VEVENT
+UID:1fa652f0-c119-40a1-9507-be8d4e5ebbd9
+DTSTAMP:20251223T100518Z
+SUMMARY:F1&F2 — Abu Dhabi GP — Feature Race
+CATEGORIES:F1&F2
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+END:VEVENT
+END:VCALENDAR

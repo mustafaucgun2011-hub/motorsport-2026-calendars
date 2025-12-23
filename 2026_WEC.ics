@@ -1,0 +1,313 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bossman Motorsport 2026//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:FIA WEC 2026
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:353e2d4f-7481-4bb4-badd-14387610835c
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — Prologue — Qatar — Prologue Day 1 (Testing)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260322
+DTEND;VALUE=DATE:20260323
+END:VEVENT
+BEGIN:VEVENT
+UID:5f18022a-5326-4757-986f-965e73d28ccd
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — Prologue — Qatar — Prologue Day 2 (Testing)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260323
+DTEND;VALUE=DATE:20260324
+END:VEVENT
+BEGIN:VEVENT
+UID:2ed08aae-f2c3-4b11-a08a-a5940d1b5f15
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — Qatar 1812km — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260326
+DTEND;VALUE=DATE:20260327
+END:VEVENT
+BEGIN:VEVENT
+UID:89677cb9-26c1-4ec2-9030-fbd2b2a27740
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — Qatar 1812km — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260327
+DTEND;VALUE=DATE:20260328
+END:VEVENT
+BEGIN:VEVENT
+UID:66771d93-7c7f-4e7b-ae73-7e5bc5bd41ad
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — Qatar 1812km — Qualifying/Hyperpole (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260327
+DTEND;VALUE=DATE:20260328
+END:VEVENT
+BEGIN:VEVENT
+UID:e0e33c83-388d-4428-8dc1-206ab9a411f8
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — Qatar 1812km — Race
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260328
+DTEND;VALUE=DATE:20260329
+END:VEVENT
+BEGIN:VEVENT
+UID:dc608399-7c88-4ccc-b735-3a9c2a0e43e4
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H Imola — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260417
+DTEND;VALUE=DATE:20260418
+END:VEVENT
+BEGIN:VEVENT
+UID:1d42f933-87e3-48f0-9a33-e0cf398c1b27
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H Imola — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260418
+DTEND;VALUE=DATE:20260419
+END:VEVENT
+BEGIN:VEVENT
+UID:b98f0fb8-37df-4880-9ea2-6c2415145aa0
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H Imola — Qualifying/Hyperpole (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260418
+DTEND;VALUE=DATE:20260419
+END:VEVENT
+BEGIN:VEVENT
+UID:0814669e-1c67-44e9-8e22-da9dcb5807f6
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H Imola — Race
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260419
+DTEND;VALUE=DATE:20260420
+END:VEVENT
+BEGIN:VEVENT
+UID:579eea78-abfc-49fd-b600-773c7707de6c
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H Spa-Francorchamps — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260507
+DTEND;VALUE=DATE:20260508
+END:VEVENT
+BEGIN:VEVENT
+UID:42c671b7-375c-40a2-9092-e6c7d5595567
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H Spa-Francorchamps — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260508
+DTEND;VALUE=DATE:20260509
+END:VEVENT
+BEGIN:VEVENT
+UID:f4198855-7ba9-4175-904d-613ef5fc6573
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H Spa-Francorchamps — Qualifying/Hyperpole (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260508
+DTEND;VALUE=DATE:20260509
+END:VEVENT
+BEGIN:VEVENT
+UID:6e5be06a-e9d0-4f14-8337-b659db5d652d
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H Spa-Francorchamps — Race
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260509
+DTEND;VALUE=DATE:20260510
+END:VEVENT
+BEGIN:VEVENT
+UID:f85dab42-af1c-484d-8e7b-02ca093675cb
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 24H Le Mans — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260610
+DTEND;VALUE=DATE:20260611
+END:VEVENT
+BEGIN:VEVENT
+UID:b1aef45e-6903-474a-9a86-0f3f30a2af3f
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 24H Le Mans — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260611
+DTEND;VALUE=DATE:20260612
+END:VEVENT
+BEGIN:VEVENT
+UID:c027449d-8b77-4556-ba87-2aba03f3203a
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 24H Le Mans — Qualifying/Hyperpole (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260613
+DTEND;VALUE=DATE:20260614
+END:VEVENT
+BEGIN:VEVENT
+UID:7593cb68-8292-4f64-9dea-900519fd7105
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 24H Le Mans — Race
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260614
+DTEND;VALUE=DATE:20260615
+END:VEVENT
+BEGIN:VEVENT
+UID:2082e492-9062-41c1-be10-e2e75fb2f3ca
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H São Paulo — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260710
+DTEND;VALUE=DATE:20260711
+END:VEVENT
+BEGIN:VEVENT
+UID:5ce0fdd8-b03f-4d46-bc7a-d8d1562d7cfb
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H São Paulo — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260711
+DTEND;VALUE=DATE:20260712
+END:VEVENT
+BEGIN:VEVENT
+UID:6f2d465e-cafb-47cb-b4be-f89de4b6956f
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H São Paulo — Qualifying/Hyperpole (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260711
+DTEND;VALUE=DATE:20260712
+END:VEVENT
+BEGIN:VEVENT
+UID:642378c1-7af9-4387-86ec-bb0bae699d94
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H São Paulo — Race
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260712
+DTEND;VALUE=DATE:20260713
+END:VEVENT
+BEGIN:VEVENT
+UID:e4670b96-fb39-4028-8675-b997ca9c9b10
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — Lone Star Le Mans (COTA) — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260904
+DTEND;VALUE=DATE:20260905
+END:VEVENT
+BEGIN:VEVENT
+UID:c3b1f989-d4ed-46ee-b396-344e3297c6d5
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — Lone Star Le Mans (COTA) — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260905
+DTEND;VALUE=DATE:20260906
+END:VEVENT
+BEGIN:VEVENT
+UID:6228cc79-9690-48bf-b2a2-9247fbfae8d1
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — Lone Star Le Mans (COTA) — Qualifying/Hyperpole (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260905
+DTEND;VALUE=DATE:20260906
+END:VEVENT
+BEGIN:VEVENT
+UID:4f464e61-8bef-4c1a-a70e-2151e6219abc
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — Lone Star Le Mans (COTA) — Race
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260906
+DTEND;VALUE=DATE:20260907
+END:VEVENT
+BEGIN:VEVENT
+UID:6a7454d4-be31-432c-8d04-876df4dd391d
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H Fuji — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260925
+DTEND;VALUE=DATE:20260926
+END:VEVENT
+BEGIN:VEVENT
+UID:dcfeb716-f2c4-4d23-b208-50eb70759c13
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H Fuji — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260926
+DTEND;VALUE=DATE:20260927
+END:VEVENT
+BEGIN:VEVENT
+UID:7d243f54-ed32-488c-9f0e-629286e62e7d
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H Fuji — Qualifying/Hyperpole (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260926
+DTEND;VALUE=DATE:20260927
+END:VEVENT
+BEGIN:VEVENT
+UID:4f2bdc73-c9b7-41f9-b9e0-70620314e3fc
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 6H Fuji — Race
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260927
+DTEND;VALUE=DATE:20260928
+END:VEVENT
+BEGIN:VEVENT
+UID:9523a221-4398-421b-aeed-1b812200806d
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 8H Bahrain — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261105
+DTEND;VALUE=DATE:20261106
+END:VEVENT
+BEGIN:VEVENT
+UID:f3bf7e94-4267-4033-a834-4504dd1fe7a9
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 8H Bahrain — Practice (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261107
+END:VEVENT
+BEGIN:VEVENT
+UID:12f4a179-9b94-4c76-9e59-58bf8b16b6d5
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 8H Bahrain — Qualifying/Hyperpole (TBA)
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261107
+END:VEVENT
+BEGIN:VEVENT
+UID:88bc22d8-38fa-4a35-aeb1-3b9b20727996
+DTSTAMP:20251223T100518Z
+SUMMARY:WEC — 8H Bahrain — Race
+CATEGORIES:WEC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261108
+END:VEVENT
+END:VCALENDAR

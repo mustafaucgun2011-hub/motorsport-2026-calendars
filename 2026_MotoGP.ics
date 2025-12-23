@@ -1,0 +1,799 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bossman Motorsport 2026//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:MotoGP 2026
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:1f2f39bd-5536-4617-8a3f-71b03fbbbda8
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Thailand GP — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260227
+DTEND;VALUE=DATE:20260228
+END:VEVENT
+BEGIN:VEVENT
+UID:9a5984f7-0f2d-493f-8399-3620de6a88b9
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Thailand GP — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260228
+DTEND;VALUE=DATE:20260301
+END:VEVENT
+BEGIN:VEVENT
+UID:8955016d-fea5-4132-969a-466c15bc457c
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Thailand GP — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260228
+DTEND;VALUE=DATE:20260301
+END:VEVENT
+BEGIN:VEVENT
+UID:7ccebbee-064c-433c-9a59-d25f3f37ed38
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Thailand GP — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260301
+DTEND;VALUE=DATE:20260302
+END:VEVENT
+BEGIN:VEVENT
+UID:fd3dfb90-8a9d-4522-8af3-0eb9e5e81923
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Brazil GP — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260320
+DTEND;VALUE=DATE:20260321
+END:VEVENT
+BEGIN:VEVENT
+UID:0f7a7dc2-4808-46ff-bfd0-cafcdef817c6
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Brazil GP — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260321
+DTEND;VALUE=DATE:20260322
+END:VEVENT
+BEGIN:VEVENT
+UID:88afbcb9-2a71-48d4-b970-06f0181c9c0e
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Brazil GP — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260321
+DTEND;VALUE=DATE:20260322
+END:VEVENT
+BEGIN:VEVENT
+UID:ac268d17-2c5a-47ab-b723-30f007077d2d
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Brazil GP — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260322
+DTEND;VALUE=DATE:20260323
+END:VEVENT
+BEGIN:VEVENT
+UID:182130a2-877a-496e-aabe-1932f2654ead
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Americas GP (COTA) — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260327
+DTEND;VALUE=DATE:20260328
+END:VEVENT
+BEGIN:VEVENT
+UID:a09d4c74-44a8-4037-a475-91773bc4ef68
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Americas GP (COTA) — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260328
+DTEND;VALUE=DATE:20260329
+END:VEVENT
+BEGIN:VEVENT
+UID:9f937005-58b3-4c09-b079-bd0c76e95e59
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Americas GP (COTA) — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260328
+DTEND;VALUE=DATE:20260329
+END:VEVENT
+BEGIN:VEVENT
+UID:2b89a6b4-5a5b-4147-9e14-1a7003562dc3
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Americas GP (COTA) — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260329
+DTEND;VALUE=DATE:20260330
+END:VEVENT
+BEGIN:VEVENT
+UID:d17edb3b-3457-43bb-b235-c33b48a13a8b
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Qatar GP — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260411
+END:VEVENT
+BEGIN:VEVENT
+UID:3045c0fa-2002-4690-8115-b30d2b2e5045
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Qatar GP — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260411
+DTEND;VALUE=DATE:20260412
+END:VEVENT
+BEGIN:VEVENT
+UID:84eb757f-5407-47df-bbc2-00935bef8563
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Qatar GP — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260411
+DTEND;VALUE=DATE:20260412
+END:VEVENT
+BEGIN:VEVENT
+UID:52e857d1-875d-4075-ae46-62ebcf7ece67
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Qatar GP — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260412
+DTEND;VALUE=DATE:20260413
+END:VEVENT
+BEGIN:VEVENT
+UID:0940b407-b13a-4170-929f-783dc20eb450
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Spain GP (Jerez) — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260424
+DTEND;VALUE=DATE:20260425
+END:VEVENT
+BEGIN:VEVENT
+UID:66b505b2-6a62-456c-ab35-58f31ed70e7a
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Spain GP (Jerez) — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260425
+DTEND;VALUE=DATE:20260426
+END:VEVENT
+BEGIN:VEVENT
+UID:589e6e5c-e731-4af9-8f5e-5726c78fd9ca
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Spain GP (Jerez) — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260425
+DTEND;VALUE=DATE:20260426
+END:VEVENT
+BEGIN:VEVENT
+UID:5684110f-6ab5-4866-af4b-9ddcf7f73e6c
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Spain GP (Jerez) — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260426
+DTEND;VALUE=DATE:20260427
+END:VEVENT
+BEGIN:VEVENT
+UID:d0def0bc-cf4c-4d9f-8c70-ef7691c75e9f
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — France GP (Le Mans) — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260508
+DTEND;VALUE=DATE:20260509
+END:VEVENT
+BEGIN:VEVENT
+UID:6835e06d-3b1a-4b81-99b8-7ee362cfd57a
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — France GP (Le Mans) — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260509
+DTEND;VALUE=DATE:20260510
+END:VEVENT
+BEGIN:VEVENT
+UID:38a178bd-cb6f-429b-abac-596dac338b56
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — France GP (Le Mans) — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260509
+DTEND;VALUE=DATE:20260510
+END:VEVENT
+BEGIN:VEVENT
+UID:3a7a5f7a-d2dd-4051-bb58-6237546a435c
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — France GP (Le Mans) — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260510
+DTEND;VALUE=DATE:20260511
+END:VEVENT
+BEGIN:VEVENT
+UID:c78ed227-3a76-477e-a68c-0fb667b4aafa
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Catalonia GP — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260515
+DTEND;VALUE=DATE:20260516
+END:VEVENT
+BEGIN:VEVENT
+UID:fdd25e61-5935-4dbe-98ac-b44eeacf8bc6
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Catalonia GP — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260516
+DTEND;VALUE=DATE:20260517
+END:VEVENT
+BEGIN:VEVENT
+UID:00d65afb-5d43-45dd-8e9b-129b557aad10
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Catalonia GP — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260516
+DTEND;VALUE=DATE:20260517
+END:VEVENT
+BEGIN:VEVENT
+UID:1886a742-7df2-464b-9506-df8976713f4c
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Catalonia GP — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260517
+DTEND;VALUE=DATE:20260518
+END:VEVENT
+BEGIN:VEVENT
+UID:69ebb117-2d59-4072-ad43-14415c562cde
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Italy GP (Mugello) — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260529
+DTEND;VALUE=DATE:20260530
+END:VEVENT
+BEGIN:VEVENT
+UID:b371e84a-98ae-4cf5-ac3a-9bac8d013b05
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Italy GP (Mugello) — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260530
+DTEND;VALUE=DATE:20260531
+END:VEVENT
+BEGIN:VEVENT
+UID:ed760768-4498-40a2-b7fb-8c0d40069392
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Italy GP (Mugello) — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260530
+DTEND;VALUE=DATE:20260531
+END:VEVENT
+BEGIN:VEVENT
+UID:3c680f14-c1bb-45c1-b72d-5ba0958da420
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Italy GP (Mugello) — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260531
+DTEND;VALUE=DATE:20260601
+END:VEVENT
+BEGIN:VEVENT
+UID:71983aa9-e40a-49bb-80ab-75534ae91485
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Hungary GP (Balaton Park) — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260605
+DTEND;VALUE=DATE:20260606
+END:VEVENT
+BEGIN:VEVENT
+UID:bbd6fd22-8478-4427-9028-11141e52eb5b
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Hungary GP (Balaton Park) — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260606
+DTEND;VALUE=DATE:20260607
+END:VEVENT
+BEGIN:VEVENT
+UID:a3874552-129b-4616-bdf4-d59626c34f36
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Hungary GP (Balaton Park) — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260606
+DTEND;VALUE=DATE:20260607
+END:VEVENT
+BEGIN:VEVENT
+UID:a0d284b0-e055-4e9a-adaa-cf9d8cd81caf
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Hungary GP (Balaton Park) — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260607
+DTEND;VALUE=DATE:20260608
+END:VEVENT
+BEGIN:VEVENT
+UID:2c7e56d7-c900-4626-98a5-2cc4d23699ff
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Czechia GP (Brno) — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260619
+DTEND;VALUE=DATE:20260620
+END:VEVENT
+BEGIN:VEVENT
+UID:d4fd76c9-954b-4a46-96a8-26bad0166863
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Czechia GP (Brno) — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260620
+DTEND;VALUE=DATE:20260621
+END:VEVENT
+BEGIN:VEVENT
+UID:1208a6dc-0940-4fbf-a2b0-9d60eefda2f9
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Czechia GP (Brno) — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260620
+DTEND;VALUE=DATE:20260621
+END:VEVENT
+BEGIN:VEVENT
+UID:a49ca9bd-9e28-4bf6-9201-d7faf8d42036
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Czechia GP (Brno) — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260621
+DTEND;VALUE=DATE:20260622
+END:VEVENT
+BEGIN:VEVENT
+UID:a12bea8d-0bee-4520-9ac2-0b5a5548282e
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Netherlands TT (Assen) — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260626
+DTEND;VALUE=DATE:20260627
+END:VEVENT
+BEGIN:VEVENT
+UID:bb99997e-2db5-4da3-8625-aca59564a8ed
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Netherlands TT (Assen) — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260627
+DTEND;VALUE=DATE:20260628
+END:VEVENT
+BEGIN:VEVENT
+UID:0de4d040-452e-4c4a-9303-2459e3f2a319
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Netherlands TT (Assen) — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260627
+DTEND;VALUE=DATE:20260628
+END:VEVENT
+BEGIN:VEVENT
+UID:26c893e6-5a81-4ee2-b7a6-8cf368da38b7
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Netherlands TT (Assen) — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260628
+DTEND;VALUE=DATE:20260629
+END:VEVENT
+BEGIN:VEVENT
+UID:d4972ec4-899b-4cf9-a22b-5551058426f7
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Germany GP (Sachsenring) — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260710
+DTEND;VALUE=DATE:20260711
+END:VEVENT
+BEGIN:VEVENT
+UID:62143db7-ef23-4e3b-9ef9-a1e64f92755e
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Germany GP (Sachsenring) — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260711
+DTEND;VALUE=DATE:20260712
+END:VEVENT
+BEGIN:VEVENT
+UID:7531a099-a8fc-457b-b331-745c0e43a360
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Germany GP (Sachsenring) — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260711
+DTEND;VALUE=DATE:20260712
+END:VEVENT
+BEGIN:VEVENT
+UID:f2f953a8-1c6a-431f-b653-f068e44fac93
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Germany GP (Sachsenring) — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260712
+DTEND;VALUE=DATE:20260713
+END:VEVENT
+BEGIN:VEVENT
+UID:a168ea15-8c86-4862-86e3-0fc76f41faf5
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Great Britain GP (Silverstone) — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260807
+DTEND;VALUE=DATE:20260808
+END:VEVENT
+BEGIN:VEVENT
+UID:eda2c52a-044c-4b6c-8074-f7c82f27db62
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Great Britain GP (Silverstone) — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260808
+DTEND;VALUE=DATE:20260809
+END:VEVENT
+BEGIN:VEVENT
+UID:d9852288-b036-4f82-93d4-0ae067f34c93
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Great Britain GP (Silverstone) — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260808
+DTEND;VALUE=DATE:20260809
+END:VEVENT
+BEGIN:VEVENT
+UID:07d573bd-b359-4e7c-85f8-1396c2c34324
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Great Britain GP (Silverstone) — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260809
+DTEND;VALUE=DATE:20260810
+END:VEVENT
+BEGIN:VEVENT
+UID:fd0a8a3e-90da-474d-a359-4e3c15814715
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Aragon GP — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260829
+END:VEVENT
+BEGIN:VEVENT
+UID:3c1627dd-ae9a-413b-a08f-6ce0fc34412d
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Aragon GP — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260829
+DTEND;VALUE=DATE:20260830
+END:VEVENT
+BEGIN:VEVENT
+UID:7228b1de-5f3d-4645-98b5-43912d97a834
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Aragon GP — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260829
+DTEND;VALUE=DATE:20260830
+END:VEVENT
+BEGIN:VEVENT
+UID:a4f45e4d-6652-46ae-9de4-d68c5cda4d0d
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Aragon GP — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260830
+DTEND;VALUE=DATE:20260831
+END:VEVENT
+BEGIN:VEVENT
+UID:f2193fbe-5fa1-4877-99a2-9fd7ab5c21ad
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — San Marino GP (Misano) — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260912
+END:VEVENT
+BEGIN:VEVENT
+UID:433e65e0-4ef8-4081-9d5f-6922c5adb3c1
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — San Marino GP (Misano) — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260913
+END:VEVENT
+BEGIN:VEVENT
+UID:090ea583-32b9-4f76-8a73-254cabacd765
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — San Marino GP (Misano) — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260913
+END:VEVENT
+BEGIN:VEVENT
+UID:52f0d4c5-943c-47e7-a7ba-8de4e9133fd9
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — San Marino GP (Misano) — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260913
+DTEND;VALUE=DATE:20260914
+END:VEVENT
+BEGIN:VEVENT
+UID:4f00919d-27d5-4bfa-b582-b0b28c9cdba7
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Austria GP — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260918
+DTEND;VALUE=DATE:20260919
+END:VEVENT
+BEGIN:VEVENT
+UID:cec162d3-4b3c-4542-9ead-ad3c62a8ce22
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Austria GP — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260919
+DTEND;VALUE=DATE:20260920
+END:VEVENT
+BEGIN:VEVENT
+UID:5d03045c-a4dc-4c90-859a-11a4d41a16b8
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Austria GP — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260919
+DTEND;VALUE=DATE:20260920
+END:VEVENT
+BEGIN:VEVENT
+UID:931e0d3e-98ea-4568-ae2b-d36e3dd0c3f4
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Austria GP — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260920
+DTEND;VALUE=DATE:20260921
+END:VEVENT
+BEGIN:VEVENT
+UID:891d50db-9532-405a-8baa-230b6ddb0a35
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Japan GP (Motegi) — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261002
+DTEND;VALUE=DATE:20261003
+END:VEVENT
+BEGIN:VEVENT
+UID:6597c075-2b5d-4d70-9c24-78407450f618
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Japan GP (Motegi) — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261003
+DTEND;VALUE=DATE:20261004
+END:VEVENT
+BEGIN:VEVENT
+UID:d5fdd567-fd2c-40ce-85cb-0ade4b47145e
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Japan GP (Motegi) — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261003
+DTEND;VALUE=DATE:20261004
+END:VEVENT
+BEGIN:VEVENT
+UID:0110c22f-b06c-401b-996f-1126aae6dac0
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Japan GP (Motegi) — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261004
+DTEND;VALUE=DATE:20261005
+END:VEVENT
+BEGIN:VEVENT
+UID:daf7f6e5-7a7c-4f6c-980b-362d114bceef
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Indonesia GP (Mandalika) — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261009
+DTEND;VALUE=DATE:20261010
+END:VEVENT
+BEGIN:VEVENT
+UID:80a7fb0c-054b-443d-a360-66a0ee6ce830
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Indonesia GP (Mandalika) — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261010
+DTEND;VALUE=DATE:20261011
+END:VEVENT
+BEGIN:VEVENT
+UID:ffaf8f2d-267a-4335-ac3b-e7d3c60585e1
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Indonesia GP (Mandalika) — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261010
+DTEND;VALUE=DATE:20261011
+END:VEVENT
+BEGIN:VEVENT
+UID:fde9fca2-db32-4761-a8a4-86c7282e8773
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Indonesia GP (Mandalika) — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261011
+DTEND;VALUE=DATE:20261012
+END:VEVENT
+BEGIN:VEVENT
+UID:a746adde-eb97-4a97-a78b-28cc64957134
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Australia GP (Phillip Island) — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261023
+DTEND;VALUE=DATE:20261024
+END:VEVENT
+BEGIN:VEVENT
+UID:01c67168-4cca-48e7-82f9-0cf78585a1c0
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Australia GP (Phillip Island) — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261024
+DTEND;VALUE=DATE:20261025
+END:VEVENT
+BEGIN:VEVENT
+UID:139f76a2-dc1a-494e-af92-0b0068a851df
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Australia GP (Phillip Island) — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261024
+DTEND;VALUE=DATE:20261025
+END:VEVENT
+BEGIN:VEVENT
+UID:89365415-8a9a-47f5-8ec6-a4261191f25a
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Australia GP (Phillip Island) — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261025
+DTEND;VALUE=DATE:20261026
+END:VEVENT
+BEGIN:VEVENT
+UID:f8a1a7f2-0ec5-40a3-a9f7-035def4526a8
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Malaysia GP (Sepang) — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261031
+END:VEVENT
+BEGIN:VEVENT
+UID:5e223f6c-9656-40c8-b980-b9c5112e28dc
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Malaysia GP (Sepang) — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+END:VEVENT
+BEGIN:VEVENT
+UID:040ec82f-5d97-4431-9471-b42bc4aff99f
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Malaysia GP (Sepang) — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+END:VEVENT
+BEGIN:VEVENT
+UID:c9fbe4a2-4fc3-4181-844e-ae469b38c8c3
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Malaysia GP (Sepang) — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+END:VEVENT
+BEGIN:VEVENT
+UID:8e2ade0e-2c50-4318-8d68-f913950c0adc
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Portugal GP (Portimão) — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261113
+DTEND;VALUE=DATE:20261114
+END:VEVENT
+BEGIN:VEVENT
+UID:c86cfd5b-c787-4593-95d4-2bb8afb5312b
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Portugal GP (Portimão) — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261115
+END:VEVENT
+BEGIN:VEVENT
+UID:492d2a5a-0ed2-4d21-8d22-c47295bec55d
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Portugal GP (Portimão) — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261115
+END:VEVENT
+BEGIN:VEVENT
+UID:358f133f-e8b4-4953-8b8d-68d2501251ea
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Portugal GP (Portimão) — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+END:VEVENT
+BEGIN:VEVENT
+UID:18f5d993-fd84-432d-a039-902f75f336ea
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Valencia GP — Practice
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261121
+END:VEVENT
+BEGIN:VEVENT
+UID:19a39076-dcf3-46d0-9175-30163eca3284
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Valencia GP — Qualifying
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261122
+END:VEVENT
+BEGIN:VEVENT
+UID:709f4f22-6a3e-4de6-b3c4-f938d5a5e5a5
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Valencia GP — Sprint (if scheduled)
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261122
+END:VEVENT
+BEGIN:VEVENT
+UID:bf9bbb72-6fd3-4cba-9182-16839a02c9ff
+DTSTAMP:20251223T100518Z
+SUMMARY:MotoGP — Valencia GP — Race
+CATEGORIES:MotoGP
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261122
+DTEND;VALUE=DATE:20261123
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,511 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bossman Motorsport 2026//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:WRC 2026
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:4f6c121b-9e93-4e16-b24f-65574737d338
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rallye Monte-Carlo — Shakedown / Ceremonial Start (TBA)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260122
+DTEND;VALUE=DATE:20260123
+END:VEVENT
+BEGIN:VEVENT
+UID:327b3d08-f96f-45e0-ad5d-f8209d551604
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rallye Monte-Carlo — Stages (Day 2)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260123
+DTEND;VALUE=DATE:20260124
+END:VEVENT
+BEGIN:VEVENT
+UID:194ebeec-1847-4d47-8e2d-5de20b1f3bf0
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rallye Monte-Carlo — Stages (Day 3)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260124
+DTEND;VALUE=DATE:20260125
+END:VEVENT
+BEGIN:VEVENT
+UID:bee1f3ca-da99-4cfd-8cca-1802010b9c07
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rallye Monte-Carlo — Stages (Day 4)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260125
+DTEND;VALUE=DATE:20260126
+END:VEVENT
+BEGIN:VEVENT
+UID:29ddc0f5-730d-4d6e-a4c8-fb614d1b3e99
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Sweden — Shakedown / Ceremonial Start (TBA)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260212
+DTEND;VALUE=DATE:20260213
+END:VEVENT
+BEGIN:VEVENT
+UID:c1d75152-e44f-4ade-8a89-89a3fce571de
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Sweden — Stages (Day 2)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260213
+DTEND;VALUE=DATE:20260214
+END:VEVENT
+BEGIN:VEVENT
+UID:e5bf976d-1bbe-4e57-93b0-afe9054c1274
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Sweden — Stages (Day 3)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260214
+DTEND;VALUE=DATE:20260215
+END:VEVENT
+BEGIN:VEVENT
+UID:ae86c114-2b1d-43c2-a216-fc18540ee605
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Sweden — Stages (Day 4)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260215
+DTEND;VALUE=DATE:20260216
+END:VEVENT
+BEGIN:VEVENT
+UID:14bb26fe-9fd7-4a26-9e2c-59034dac6831
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Safari Rally Kenya — Shakedown / Ceremonial Start (TBA)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260312
+DTEND;VALUE=DATE:20260313
+END:VEVENT
+BEGIN:VEVENT
+UID:c09acb65-7b27-42b2-b0d0-d3a67371c940
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Safari Rally Kenya — Stages (Day 2)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260313
+DTEND;VALUE=DATE:20260314
+END:VEVENT
+BEGIN:VEVENT
+UID:6952ca0f-6649-4cb1-bfaf-ccb3929430f6
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Safari Rally Kenya — Stages (Day 3)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260314
+DTEND;VALUE=DATE:20260315
+END:VEVENT
+BEGIN:VEVENT
+UID:1ed3c550-4e9f-4939-80fa-3a25dccf41c9
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Safari Rally Kenya — Stages (Day 4)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260315
+DTEND;VALUE=DATE:20260316
+END:VEVENT
+BEGIN:VEVENT
+UID:51232925-74cb-4a12-8e9b-5632977cc32c
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Croatia Rally — Shakedown / Ceremonial Start (TBA)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260409
+DTEND;VALUE=DATE:20260410
+END:VEVENT
+BEGIN:VEVENT
+UID:b6104136-3c39-44cd-a901-3d09684cabf1
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Croatia Rally — Stages (Day 2)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260411
+END:VEVENT
+BEGIN:VEVENT
+UID:9e71ef67-ea0d-48e6-b725-41678d7b5722
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Croatia Rally — Stages (Day 3)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260411
+DTEND;VALUE=DATE:20260412
+END:VEVENT
+BEGIN:VEVENT
+UID:a0653b4f-ac2c-4b62-9c6c-a1aa630ca720
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Croatia Rally — Stages (Day 4)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260412
+DTEND;VALUE=DATE:20260413
+END:VEVENT
+BEGIN:VEVENT
+UID:b744f941-0982-4443-b6b6-18afb0a3d321
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Islas Canarias — Shakedown / Ceremonial Start (TBA)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260423
+DTEND;VALUE=DATE:20260424
+END:VEVENT
+BEGIN:VEVENT
+UID:f8aef8ed-2d38-42dc-8b77-c4858a6cb04f
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Islas Canarias — Stages (Day 2)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260424
+DTEND;VALUE=DATE:20260425
+END:VEVENT
+BEGIN:VEVENT
+UID:6ce72997-652b-432e-9107-9e694f3cba8f
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Islas Canarias — Stages (Day 3)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260425
+DTEND;VALUE=DATE:20260426
+END:VEVENT
+BEGIN:VEVENT
+UID:980102eb-68aa-4c2c-8ea1-82258397fe62
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Islas Canarias — Stages (Day 4)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260426
+DTEND;VALUE=DATE:20260427
+END:VEVENT
+BEGIN:VEVENT
+UID:a93909f4-7a4f-4d9f-8648-b834b9222496
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally de Portugal — Shakedown / Ceremonial Start (TBA)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260507
+DTEND;VALUE=DATE:20260508
+END:VEVENT
+BEGIN:VEVENT
+UID:77721da7-79cf-46a7-8b7a-aa8ae4709627
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally de Portugal — Stages (Day 2)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260508
+DTEND;VALUE=DATE:20260509
+END:VEVENT
+BEGIN:VEVENT
+UID:bc831778-a491-4849-a698-2856726d17c9
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally de Portugal — Stages (Day 3)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260509
+DTEND;VALUE=DATE:20260510
+END:VEVENT
+BEGIN:VEVENT
+UID:b66c8387-532b-4891-b4c8-437d8a7bea30
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally de Portugal — Stages (Day 4)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260510
+DTEND;VALUE=DATE:20260511
+END:VEVENT
+BEGIN:VEVENT
+UID:d0160d2d-2f4a-49a8-8f49-020b6bde4716
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Japan — Shakedown / Ceremonial Start (TBA)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260528
+DTEND;VALUE=DATE:20260529
+END:VEVENT
+BEGIN:VEVENT
+UID:ef364e84-5496-4e65-bd6c-bbe7e78ef551
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Japan — Stages (Day 2)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260529
+DTEND;VALUE=DATE:20260530
+END:VEVENT
+BEGIN:VEVENT
+UID:15f4c04f-a61a-4d57-9810-37e04cf7f39a
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Japan — Stages (Day 3)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260530
+DTEND;VALUE=DATE:20260531
+END:VEVENT
+BEGIN:VEVENT
+UID:e9466273-0d5c-4765-905a-b0adb897d862
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Japan — Stages (Day 4)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260531
+DTEND;VALUE=DATE:20260601
+END:VEVENT
+BEGIN:VEVENT
+UID:08640943-751b-4721-98a6-dfcf582ee249
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Acropolis Rally Greece — Shakedown / Ceremonial Start (TBA)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260625
+DTEND;VALUE=DATE:20260626
+END:VEVENT
+BEGIN:VEVENT
+UID:814efc00-f9a4-463c-9d1d-780916d37c67
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Acropolis Rally Greece — Stages (Day 2)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260626
+DTEND;VALUE=DATE:20260627
+END:VEVENT
+BEGIN:VEVENT
+UID:4d693ebf-62c4-404a-a9be-af66fcc40692
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Acropolis Rally Greece — Stages (Day 3)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260627
+DTEND;VALUE=DATE:20260628
+END:VEVENT
+BEGIN:VEVENT
+UID:4b9798ad-b776-444f-a349-6533d2f3dd12
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Acropolis Rally Greece — Stages (Day 4)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260628
+DTEND;VALUE=DATE:20260629
+END:VEVENT
+BEGIN:VEVENT
+UID:80bdd427-6238-4cc4-8eaa-128d879caf14
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Estonia — Shakedown / Ceremonial Start (TBA)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260716
+DTEND;VALUE=DATE:20260717
+END:VEVENT
+BEGIN:VEVENT
+UID:1b65139b-2d0a-435e-a712-b042e72202ea
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Estonia — Stages (Day 2)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260717
+DTEND;VALUE=DATE:20260718
+END:VEVENT
+BEGIN:VEVENT
+UID:9f1e351e-f588-469f-bf96-cecdea57f32a
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Estonia — Stages (Day 3)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260718
+DTEND;VALUE=DATE:20260719
+END:VEVENT
+BEGIN:VEVENT
+UID:878b90bd-557f-4618-9422-24cec54b1484
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Estonia — Stages (Day 4)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260719
+DTEND;VALUE=DATE:20260720
+END:VEVENT
+BEGIN:VEVENT
+UID:7aefda01-b1ee-4b12-9ee5-f100580b2e7d
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Finland — Shakedown / Ceremonial Start (TBA)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260730
+DTEND;VALUE=DATE:20260731
+END:VEVENT
+BEGIN:VEVENT
+UID:205f377c-6a7f-4219-8ad8-522dd0b5c4a4
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Finland — Stages (Day 2)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260731
+DTEND;VALUE=DATE:20260801
+END:VEVENT
+BEGIN:VEVENT
+UID:332edc0d-569b-4eec-bda2-b8e168d7e2b4
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Finland — Stages (Day 3)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260801
+DTEND;VALUE=DATE:20260802
+END:VEVENT
+BEGIN:VEVENT
+UID:e5385108-4cf9-458a-a5b9-3e577ff2dafc
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Finland — Stages (Day 4)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260802
+DTEND;VALUE=DATE:20260803
+END:VEVENT
+BEGIN:VEVENT
+UID:0c5158b0-78d0-4b9a-86f1-01c81506716a
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally del Paraguay — Shakedown / Ceremonial Start (TBA)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260827
+DTEND;VALUE=DATE:20260828
+END:VEVENT
+BEGIN:VEVENT
+UID:b85127a3-55d2-4191-b6bd-c5d5ade9c70a
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally del Paraguay — Stages (Day 2)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260829
+END:VEVENT
+BEGIN:VEVENT
+UID:bd644e20-80fa-4e2f-82ed-1c29826be0c7
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally del Paraguay — Stages (Day 3)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260829
+DTEND;VALUE=DATE:20260830
+END:VEVENT
+BEGIN:VEVENT
+UID:5cd34603-14fe-4203-8e38-8169377650e2
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally del Paraguay — Stages (Day 4)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260830
+DTEND;VALUE=DATE:20260831
+END:VEVENT
+BEGIN:VEVENT
+UID:d26712ef-b128-450d-ab10-e8e9fa599796
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Chile Bio Bío — Shakedown / Ceremonial Start (TBA)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260910
+DTEND;VALUE=DATE:20260911
+END:VEVENT
+BEGIN:VEVENT
+UID:afafb18e-100a-4a7e-bc12-0b556774b886
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Chile Bio Bío — Stages (Day 2)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260912
+END:VEVENT
+BEGIN:VEVENT
+UID:288864bb-16a9-435b-82e6-d8bc23dbaaa4
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Chile Bio Bío — Stages (Day 3)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260913
+END:VEVENT
+BEGIN:VEVENT
+UID:f0eee385-e2e1-4950-901c-b2ae5fd61cae
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Chile Bio Bío — Stages (Day 4)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20260913
+DTEND;VALUE=DATE:20260914
+END:VEVENT
+BEGIN:VEVENT
+UID:05314ff1-6144-4327-8d50-278562f42701
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Italia Sardegna — Shakedown / Ceremonial Start (TBA)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261001
+DTEND;VALUE=DATE:20261002
+END:VEVENT
+BEGIN:VEVENT
+UID:a20cdf40-0726-498c-8f00-6548a700b5a1
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Italia Sardegna — Stages (Day 2)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261002
+DTEND;VALUE=DATE:20261003
+END:VEVENT
+BEGIN:VEVENT
+UID:c0b7536b-d992-4e00-9978-e768f6e68a21
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Italia Sardegna — Stages (Day 3)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261003
+DTEND;VALUE=DATE:20261004
+END:VEVENT
+BEGIN:VEVENT
+UID:2d3c84b9-020d-4047-83bb-986e1c013a01
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Italia Sardegna — Stages (Day 4)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261004
+DTEND;VALUE=DATE:20261005
+END:VEVENT
+BEGIN:VEVENT
+UID:1bc6fadc-19a3-48ed-b502-8abc90683667
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Saudi Arabia — Shakedown / Ceremonial Start (TBA)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+END:VEVENT
+BEGIN:VEVENT
+UID:93401f08-0d71-41b0-99b7-2ffb3b6d5eac
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Saudi Arabia — Stages (Day 2)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261112
+DTEND;VALUE=DATE:20261113
+END:VEVENT
+BEGIN:VEVENT
+UID:a0770946-8ab0-4c77-a136-78b78b96f881
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Saudi Arabia — Stages (Day 3)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261113
+DTEND;VALUE=DATE:20261114
+END:VEVENT
+BEGIN:VEVENT
+UID:b04e0166-80b5-427a-8344-bd0706cab962
+DTSTAMP:20251223T100518Z
+SUMMARY:WRC — Rally Saudi Arabia — Stages (Day 4)
+CATEGORIES:WRC
+DESCRIPTION:Session times usually drop closer to race week. This is a placeholder on the correct day.
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261115
+END:VEVENT
+END:VCALENDAR
