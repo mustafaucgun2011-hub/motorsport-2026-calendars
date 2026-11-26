@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Policompass: Find your place in the political world</title>
+  <meta name="description" content="Policompass is a five-axis political and geopolitical compass with 150 questions across economy, ethics and world view. It matches you to ideologies, political figures and countries." />
+  <meta name="theme-color" content="#07070C" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070C'/%3E%3Cpolygon points='32,8 55,25 46,53 18,53 9,25' fill='none' stroke='%23C6FF3D' stroke-width='4'/%3E%3Ccircle cx='32' cy='33' r='6' fill='%23FF3B5C'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#/" class="brand" aria-label="Policompass home">
+      <svg viewBox="0 0 64 64" class="brand-mark" aria-hidden="true">
+        <polygon points="32,6 57,24 47,55 17,55 7,24" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="32" cy="33" r="7" fill="#FF3B5C"/>
+      </svg>
+      <span>POLI<b>COMPASS</b></span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+    <nav class="nav-links">
+      <a href="#/test" data-r="test">Take the test</a>
+      <a href="#/learn" data-r="learn">Ideologies</a>
+      <a href="#/atlas" data-r="atlas">World atlas</a>
+      <a href="#/about" data-r="about">About</a>
+      <a href="#/account" data-r="account" class="nav-acc">Account</a>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="foot">
+    <div>
+      <b>POLICOMPASS</b> · Built by <span class="m3">M3</span> · © 2026
+    </div>
+    <div class="foot-links">
+      <a href="#/learn">Ideologies</a><a href="#/atlas">Atlas</a><a href="#/about">Methodology</a><a href="#/account">Account</a>
+    </div>
+    <p class="foot-note">Positions of figures and countries are editorial estimates for educational purposes. Policompass is not affiliated with any party or government.</p>
+  </footer>
+
+  <div id="tip" class="tip" role="tooltip"></div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/ideologies.js"></script>
+  <script src="js/figures.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
