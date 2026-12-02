@@ -181,9 +181,36 @@
   const confTag = (c) => (c ? `<span class="warn" title="${esc(c.why)}">⚠ Hostile to ${esc(relName(c.rel))}</span>` : "");
   const PREC_LABEL = (p) => (p < 60 ? "Rough read" : p < 75 ? "Sharpening" : p < 85 ? "Focused" : "High definition");
 
-  /* Share code: 5 scores (+100 → 0..200) + precision, base36 */
-  const encode = (r) => r.vec.map((v) => (v + 100).toString(36).padStart(2, "0")).join("") + r.precision.toString(36).padStart(2, "0") + "-" + S.done;
-  function decode(code) {
+  /* Result codes: 7 characters (shown as XXX-XXXX) that contain the result itself, so no server is needed.
+     Packs the five scores (in steps of 2) and rounds completed (1-3), then scrambles the number so codes look random.
+     Alphabet skips I, L, O and U so codes are easy to read out; when typed, I/L count as 1 and O as 0.
+     Older 12-character links still work. */
+  const ALPHA = "0123456789ABCDEFGHJKMNPQRSTVWXYZ", CODE_N = 7, CODE_M = 32n ** 7n;
+  const MIX_A = 0x5DEECE66Dn % CODE_M | 1n, MIX_B = 0x2F1B3A9C7n % CODE_M;
+  const modInv = (a, m) => { let [r0, r1, s0, s1] = [a, m, 1n, 0n]; while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return ((s0 % m) + m) % m; };
+  const MIX_AI = modInv(MIX_A, CODE_M);
+  const PREC_BY_DONE = [0, 72, 84, 92];
+  function encode(r, done = S.done) {
+    let v = BigInt(clamp(done || 1, 1, 3) - 1);
+    r.vec.forEach((x) => (v = v * 101n + BigInt(Math.round((clamp(x, -100, 100) + 100) / 2))));
+    let y = (v * MIX_A + MIX_B) % CODE_M, out = "";
+    for (let i = 0; i < CODE_N; i++) { out = ALPHA[Number(y % 32n)] + out; y /= 32n; }
+    return out;
+  }
+  const fmtCode = (c) => (c.length === CODE_N ? `${c.slice(0, 3)}-${c.slice(3)}` : c);
+  const cleanCode = (t) => String(t || "").toUpperCase().replace(/[\s-]/g, "").replace(/[IL]/g, "1").replace(/O/g, "0");
+  function decodeShort(code) {
+    const c = cleanCode(code);
+    if (c.length !== CODE_N || [...c].some((ch) => !ALPHA.includes(ch))) return null;
+    let y = 0n; for (const ch of c) y = y * 32n + BigInt(ALPHA.indexOf(ch));
+    let v = (((y - MIX_B) % CODE_M + CODE_M) * MIX_AI) % CODE_M;
+    const vec = []; for (let i = 0; i < 5; i++) { vec.unshift(Number(v % 101n) * 2 - 100); v /= 101n; }
+    if (v > 2n) return null;
+    const done = Number(v) + 1, precision = PREC_BY_DONE[done];
+    const scores = {}, margin = {}; AXES.forEach((a, i) => { scores[a.k] = vec[i]; margin[a.k] = Math.round((100 - precision) / 1.6); });
+    return { vec, scores, margin, precision, stances: [], shared: true, done };
+  }
+  function decodeLong(code) {
     const [c, d] = String(code || "").split("-");
     if (!c || c.length !== 12) return null;
     const vals = []; for (let i = 0; i < 12; i += 2) vals.push(parseInt(c.slice(i, i + 2), 36));
@@ -192,7 +219,13 @@
     const scores = {}, margin = {}; AXES.forEach((a, i) => { scores[a.k] = vec[i]; margin[a.k] = Math.round((100 - vals[5]) / 1.6); });
     return { vec, scores, margin, precision: clamp(vals[5], 5, 99), stances: [], shared: true, done: +d || 0 };
   }
-  const codeFromText = (t) => { const m = String(t).match(/#\/r\/([0-9a-z]{12}(?:-\d+)?)/i) || String(t).trim().match(/^([0-9a-z]{12}(?:-\d+)?)$/i); return m ? m[1].toLowerCase() : null; };
+  const decode = (code) => (/^[0-9a-z]{12}(-\d+)?$/i.test(String(code || "")) ? decodeLong(code) : decodeShort(code));
+  // Accepts a code (with or without the dash) or a full link; returns the canonical code or null.
+  const codeFromText = (t) => {
+    const s = String(t || "").trim(), link = s.match(/#\/r\/([0-9a-z-]+)/i), raw = link ? link[1] : s;
+    if (/^[0-9a-z]{12}(-\d+)?$/i.test(raw)) return raw.toLowerCase();
+    return decodeShort(raw) ? cleanCode(raw) : null;
+  };
 
   /* Resolve a compare token: me | r.<code> | f.3 | p.2 | c.1 | h.4 | i.<id> */
   function resolve(tok) {
@@ -423,6 +456,7 @@
             <a class="btn" href="#/compare">Compare with someone</a>
           </div>
           <p class="small muted">Free · no sign-up · answers stay on your device</p>
+          <form class="friend home-code" id="hcode"><input class="search" name="code" placeholder="Got a friend's code? e.g. K7Q-4ZP2" aria-label="Friend's code" autocapitalize="characters"/><button class="btn sm">See their result</button></form>
         </div>
         <div class="hero-map" aria-hidden="true">
           <div class="hm-q"></div><span class="hm-l t">Authority</span><span class="hm-l b">Liberty</span><span class="hm-l l">Collective</span><span class="hm-l r">Market</span>
@@ -464,8 +498,13 @@
         <a class="btn primary" href="#/test">Begin round 1</a>
       </section>
     </div></div>`;
+    bindHomeCode();
   }
 
+  function bindHomeCode() {
+    const f = $("#hcode"); if (!f) return;
+    f.onsubmit = (e) => { e.preventDefault(); const c = codeFromText(e.target.code.value); if (!c) return toast("That code isn't valid. Check it and try again"); location.hash = `#/r/${c}`; };
+  }
   function viewTest() {
     if (S.pos >= TEST_LEN) { location.hash = "#/results"; return; }
     const qi = ORDER[S.pos], q = Q[qi], round = Math.floor(S.pos / ROUND), sec = SECTIONS[q.s];
@@ -562,7 +601,7 @@
     const top = ideos[0].x, fam = FAM.find((f) => f.id === top.fam);
     const showStances = R.stances.filter((s) => s.val !== null);
     const label = ckpt ? `Checkpoint ${ckpt} of ${ROUNDS} · ${ckpt * ROUND} questions` : mode === "shared" ? "Shared result" : `Full results · ${answeredCount()} questions`;
-    const code = mode === "shared" ? arg : encode(R);
+    const code = mode === "shared" ? (codeFromText(arg) || arg) : encode(R, done);
     const shareUrl = `${location.origin}${location.pathname}#/r/${code}`;
     const sentence = AXES.map((a) => { const v = R.scores[a.k]; return Math.abs(v) < 10 ? null : `${Math.abs(v) > 45 ? "strongly " : ""}${(v < 0 ? a.neg : a.pos).toLowerCase()}`; }).filter(Boolean);
     const planeItems = [...figs.map((r) => ({ ...r.x, label: lastName(r.x.name) })), ...parties.slice(0, 3).map((r) => ({ ...r.x, label: r.x.short })), { ...top, label: top.name }];
@@ -577,6 +616,7 @@
           <div class="precision">${ring(R.precision)}<div><b>${PREC_LABEL(R.precision)}</b><span class="muted">Precision ${R.precision}/100 · ${ckpt && ckpt < ROUNDS ? "another round will sharpen this" : done >= ROUNDS ? "maximum depth reached" : "keep going for more accuracy"}</span></div></div>
           <div class="row">
             <button class="btn primary sm" id="share">Copy share link</button>
+            ${code.length === CODE_N ? `<button class="code-pill" id="copycode" title="Copy code">${mode === "shared" ? "Code" : "Your code"} <b>${fmtCode(code)}</b></button>` : ""}
             ${mode === "shared" ? `<a class="btn sm" href="#/compare/me/r.${esc(arg)}">Compare with me</a><a class="btn sm" href="#/test">Take it yourself</a>` : `<a class="btn sm" href="#/compare">Compare</a><button class="btn sm ghost" id="retake">Retake</button>`}
           </div>
         </div>
@@ -606,7 +646,7 @@
 
       <section class="card sec"><div class="sec-head"><div><span class="eyebrow">Comparative analysis</span><h3>How ${mode === "shared" ? "this result compares" : "you compare"}</h3></div><a class="btn sm" href="#/compare">Open compare tool</a></div>
         <div class="qcmp">${quick.map((o) => { const A = analysis(me, o); return `<a class="qc" href="#/compare/${mode === "shared" ? "r." + esc(arg) : "me"}/${o.tok}">${avatar(o)}<div><div class="nm">${esc(o.name)}</div><div class="rl">${KIND_NAME[o.kind]} · ${A.verdict[0]}</div></div><b>${A.agree}%</b></a>`; }).join("")}</div>
-        <form class="friend" id="friend"><input class="search" name="code" placeholder="Paste a friend's Policompass link to compare…" aria-label="Friend's link"/><button class="btn primary sm">Compare</button></form></section>
+        <form class="friend" id="friend"><input class="search" name="code" placeholder="Enter a friend's code, e.g. K7Q-4ZP2" aria-label="Friend's code" autocapitalize="characters"/><button class="btn primary sm">Compare</button></form></section>
 
       ${showStances.length ? `<section class="card sec"><div class="sec-head"><div><span class="eyebrow">World events</span><h3>Your geopolitical stances</h3></div><p class="muted small" style="max-width:380px;margin:0">Calculated from every question that touches each conflict.</p></div>
         <div class="grid g3">${showStances.map((s) => { const v = s.val, pct = Math.abs(v) * 50, lean = Math.abs(v) < 0.15 ? "Neutral" : `${Math.abs(v) > 0.6 ? "Strongly " : "Leans "}${v < 0 ? s.a : s.b}`;
@@ -627,9 +667,10 @@
     const drawRP = () => { $("#rp-host").innerHTML = plane("rp", { xa: +$("#rx").value, ya: +$("#ry").value, you: P, items: planeItems }); bindPlane("rp", planeItems); };
     $("#rx").onchange = $("#ry").onchange = drawRP; drawRP();
     $("#ctab").onclick = (e) => { const t = e.target.dataset.t; if (!t) return; $("#ctab").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === e.target)); $("#clist-now").hidden = t !== "now"; $("#clist-past").hidden = t !== "past"; };
+    if ($("#copycode")) $("#copycode").onclick = () => navigator.clipboard?.writeText(fmtCode(code)).then(() => toast("Code copied"), () => prompt("Your code:", fmtCode(code)));
     $("#share").onclick = () => { navigator.clipboard?.writeText(shareUrl).then(() => toast("Share link copied"), () => prompt("Copy this link:", shareUrl)); };
     if ($("#retake")) $("#retake").onclick = () => { if (confirm("Clear all answers and start again?")) { resetAll(); location.hash = "#/test"; } };
-    $("#friend").onsubmit = (e) => { e.preventDefault(); const c = codeFromText(e.target.code.value); if (!c) return toast("That doesn't look like a Policompass link"); location.hash = `#/compare/${mode === "shared" ? "r." + arg : "me"}/r.${c}`; };
+    $("#friend").onsubmit = (e) => { e.preventDefault(); const c = codeFromText(e.target.code.value); if (!c) return toast("That code isn't valid. Check it and try again"); location.hash = `#/compare/${mode === "shared" ? "r." + arg : "me"}/r.${c}`; };
   }
 
   /* Compare two things: #/compare/<A>/<B> */
@@ -638,7 +679,7 @@
     const opt = (tok, name) => `<option value="${tok}" ${tok === sel ? "selected" : ""}>${esc(name)}</option>`;
     let h = `<option value="">Choose…</option>`;
     if (me) h += opt("me", "You (latest result)");
-    if (sel && sel.startsWith("r.")) h += opt(sel, "Your friend (shared link)");
+    if (sel && sel.startsWith("r.")) h += opt(sel, `Friend · code ${fmtCode(sel.slice(2).toUpperCase())}`);
     const grp = (label, list, nm = (x) => x.name) => `<optgroup label="${label}">${list.map((x) => opt(x.tok, nm(x))).join("")}</optgroup>`;
     h += grp("Political figures", [...ENT.f].sort((a, b) => a.name.localeCompare(b.name)));
     h += grp("Parties", [...ENT.p].sort((a, b) => a.sub.localeCompare(b.sub)), (x) => `${x.name} (${x.sub})`);
@@ -675,12 +716,12 @@
     app.innerHTML = `<div class="page"><div class="wrap">
       <section class="detail-hero"><span class="eyebrow">Compare</span><h1>Side by side</h1><p class="lead">Compare yourself with a friend, a leader, a party or a country, or compare any two of them with each other.</p></section>
       <div class="pickers card"><label>First<select id="pa">${pickerOptions(ta)}</select></label><button class="btn sm ghost" id="swap" title="Swap">⇄</button><label>Second<select id="pb">${pickerOptions(tb)}</select></label>
-        <form id="pf" class="friend"><input class="search" name="code" placeholder="…or paste a friend's link" aria-label="Friend's link"/><button class="btn sm">Use link</button></form></div>
+        <form id="pf" class="friend"><input class="search" name="code" placeholder="…or enter a friend's code" aria-label="Friend's code" autocapitalize="characters"/><button class="btn sm">Compare</button></form></div>
       ${out}
     </div></div>`;
     $("#pa").onchange = (e) => nav(e.target.value, tb); $("#pb").onchange = (e) => nav(ta, e.target.value);
     $("#swap").onclick = () => nav(tb, ta);
-    $("#pf").onsubmit = (e) => { e.preventDefault(); const c = codeFromText(e.target.code.value); if (!c) return toast("That doesn't look like a Policompass link"); nav(ta || "me", "r." + c); };
+    $("#pf").onsubmit = (e) => { e.preventDefault(); const c = codeFromText(e.target.code.value); if (!c) return toast("That code isn't valid. Check it and try again"); nav(ta || "me", "r." + c); };
   }
 
   function viewParties() {
