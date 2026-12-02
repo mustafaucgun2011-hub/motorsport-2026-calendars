@@ -5,7 +5,7 @@ A general-purpose repository for M3's projects. Each project lives in its own fo
 | Project | Where | What it is |
 | --- | --- | --- |
 | Motorsport 2026 calendars | `*.ics` files in the repository root | Subscribable 2026 race calendars: F1, F2, MotoGP, WEC, IMSA, IndyCar, NASCAR Cup, WRC, plus a highlights feed. |
-| Policompass | [`policompass/`](policompass/) | A five-axis political compass site with portraits, world parties, past and present countries, ideal government and comparisons. Live at https://policompass-sooty.vercel.app |
+| Policompass | [`policompass/`](policompass/) | A five-axis political compass site with portraits, world parties, past and present countries, ideal government and comparisons. Live at https://policompass-m3.vercel.app |
 
 The calendar files stay in the root so that existing calendar subscriptions keep working.
 
