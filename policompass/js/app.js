@@ -3,6 +3,7 @@
   const Q = window.PC_QUESTIONS, IDEO = window.PC_IDEOLOGIES, FAM = window.PC_FAMILIES;
   const FIG = window.PC_FIGURES, CTRY = window.PC_COUNTRIES, STANCES = window.PC_STANCES;
   const PARTY = window.PC_PARTIES || [], HIST = window.PC_HISTORY || [], WIKI = window.PC_WIKI || {};
+  const SIMPLE = window.PC_SIMPLE || [], GLOSS = window.PC_GLOSSARY || {};
   const TOPICS = window.PC_TOPICS || [], RELIGIONS = window.PC_RELIGIONS || [], CONFLICTS = window.PC_CONFLICTS || {};
   const ROUND = 50, ROUNDS = Math.ceil(Q.length / ROUND);
   const AXES = [
@@ -458,8 +459,10 @@
       <div class="prog-meta"><span>Round ${round + 1} of ${ROUNDS} · ${["Foundations", "Depth", "Hard trade-offs"][round] || ""}</span><span>${S.pos + 1} / ${Q.length}</span></div>
       <div class="qcard swap">
         <span class="chip"><i style="background:${sec.color}"></i>${sec.name}${side ? " · Geopolitics" : ""}</span>
-        <h2>${esc(q.t)}</h2>
-        <div class="qn">Checkpoint in ${ROUND - (S.pos % ROUND)} question${ROUND - (S.pos % ROUND) === 1 ? "" : "s"}</div>
+        <h2>${withTerms(q.t)}</h2>
+        <div class="gloss" id="gloss" hidden></div>
+        <div class="qfoot"><div class="qn">Checkpoint in ${ROUND - (S.pos % ROUND)} question${ROUND - (S.pos % ROUND) === 1 ? "" : "s"}</div><button type="button" class="btn sm ghost" id="rephrase">Explain simply</button></div>
+        <div class="qhelp" id="qhelp" hidden></div>
       </div>
       <div class="answers ${side ? "side" : ""}" ${st ? `style="--sa:${st.colA};--sb:${st.colB}"` : ""}>
         ${labels.map((l, i) => `<button class="ans a${i}${cur === i - 2 ? " sel" : ""}" data-v="${i - 2}"><span class="dot"></span><span class="al">${esc(l)}</span><kbd>${i + 1}</kbd></button>`).join("")}
@@ -471,10 +474,38 @@
       <div class="live" title="Live read, updates as you answer">${AXES.map((a) => `<div><div class="lt"><i style="left:${(live.scores[a.k] + 100) / 2}%;background:${live.scores[a.k] < 0 ? a.cn : a.cp}"></i></div>${a.name}</div>`).join("")}</div>
     </div>`;
     app.querySelectorAll(".ans").forEach((b) => b.addEventListener("click", () => answer(+b.dataset.v, b)));
+    bindQuestionHelp(q, qi);
     $("#back").onclick = () => { if (S.pos > 0) { S.pos--; save(); viewTest(); } };
     $("#skip").onclick = () => answer("skip");
     $("#reset").onclick = () => { if (confirm("Restart the test and clear all answers?")) { resetAll(); viewTest(); } };
   }
+  /* Key terms: underline glossary words in a question; click to see the definition. */
+  const GLOSS_RE = Object.keys(GLOSS).length ? new RegExp("\\b(" + Object.keys(GLOSS).sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")\\b", "gi") : null;
+  const withTerms = (t) => (GLOSS_RE ? esc(t).replace(GLOSS_RE, (m) => `<button type="button" class="term" data-term="${esc(m.toLowerCase())}">${m}</button>`) : esc(t));
+  function agreeMeans(q) {
+    if (q.type === "side") return "";
+    const parts = Object.entries(q.fx).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([k, w]) => { const ax = AXES.find((a) => a.k === k); return { ax, toward: w > 0 ? ax.pos : ax.neg, away: w > 0 ? ax.neg : ax.pos }; });
+    return `<p class="small"><b>Agreeing</b> moves you toward ${parts.map((x) => `<b style="color:${x.toward === x.ax.pos ? x.ax.cp : x.ax.cn}">${x.toward}</b> (${x.ax.name.toLowerCase()})`).join(" and ")}. <b>Disagreeing</b> moves you toward ${parts.map((x) => x.away).join(" and ")}.</p>`;
+  }
+  function bindQuestionHelp(q, qi) {
+    const box = $("#qhelp");
+    const show = (html) => { box.innerHTML = html; box.hidden = false; };
+    $("#rephrase").onclick = () => {
+      if (!box.hidden && box.dataset.k === "simple") { box.hidden = true; return; }
+      box.dataset.k = "simple";
+      show(`<span class="eyebrow">In plain English</span><p class="simple">${withTerms(SIMPLE[qi] || q.t)}</p>${agreeMeans(q)}`);
+      bindTerms(box);
+    };
+    const bindTerms = (root) => root.querySelectorAll(".term").forEach((b) => (b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.term, def = GLOSS[k];
+      if (!def) return;
+      app.querySelectorAll(".term.on").forEach((x) => x.classList.remove("on")); b.classList.add("on");
+      const g = $("#gloss"); g.innerHTML = `<b>${esc(cap(b.textContent))}</b> ${esc(def)}`; g.hidden = false;
+    }));
+    bindTerms(app.querySelector(".qcard"));
+  }
+
   let busy = false;
   function answer(v, btn) {
     if (busy) return;
