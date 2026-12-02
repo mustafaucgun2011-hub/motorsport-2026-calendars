@@ -5,7 +5,7 @@
   const PARTY = window.PC_PARTIES || [], HIST = window.PC_HISTORY || [], WIKI = window.PC_WIKI || {};
   const SIMPLE = window.PC_SIMPLE || [], GLOSS = window.PC_GLOSSARY || {};
   const TOPICS = window.PC_TOPICS || [], RELIGIONS = window.PC_RELIGIONS || [], CONFLICTS = window.PC_CONFLICTS || {};
-  const ROUND = 50, ROUNDS = Math.ceil(Q.length / ROUND);
+  const ROUND = 50, ROUNDS = 3, TEST_LEN = ROUND * ROUNDS;
   const AXES = [
     { k: "e", name: "Economy", neg: "Collective", pos: "Market", cn: "#E5484D", cp: "#3E63DD", q: "Who should own and direct economic life: the community or the market?" },
     { k: "a", name: "Authority", neg: "Liberty", pos: "Authority", cn: "#30A46C", cp: "#8E4EC6", q: "How much power should the state hold over speech, policing, surveillance and emergencies?" },
@@ -98,21 +98,39 @@
   Object.values(ENT).flat().forEach((x) => { const c = CONFLICTS[`${KIND_KEY[x.kind]}:${x.name}`]; if (c) x.conf = c; });
   const KIND_NAME = { fig: "Figure", party: "Party", ctry: "Country", hist: "Historical state", ideo: "Ideology", you: "You", friend: "Friend" };
 
-  /* Interleave sections inside each round so questions alternate Economy / Ethics / World. */
-  const ORDER = [];
-  for (let r = 0; r < ROUNDS; r++) {
-    const by = { econ: [], ethics: [], world: [] };
-    Q.forEach((q, i) => { if (Math.floor(i / ROUND) === r) by[q.s].push(i); });
-    const keys = ["econ", "ethics", "world"]; let k = 0;
-    while (keys.some((s) => by[s].length)) { const s = keys[k++ % 3]; if (by[s].length) ORDER.push(by[s].shift()); }
+  /* Question order. The bank is bigger than one test: each test draws 50 questions per round from that round's pool
+     (keeping the economy / ethics / world balance), always includes the conflict questions, and shuffles the order.
+     seed 0 = the original fixed order, kept for tests that were already in progress. */
+  const tierOf = (i) => (Q[i].r !== undefined ? Q[i].r : Math.floor(i / ROUND));
+  const QUOTA = [...Array(ROUNDS)].map((_, r) => { const c = { econ: 0, ethics: 0, world: 0 }; Q.forEach((q, i) => { if (i < TEST_LEN && Math.floor(i / ROUND) === r) c[q.s]++; }); return c; });
+  const rng = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const shuffle = (arr, rand) => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+  function buildOrder(seed) {
+    const order = [], rand = seed ? rng(seed) : null;
+    for (let r = 0; r < ROUNDS; r++) {
+      const by = { econ: [], ethics: [], world: [] };
+      if (!rand) Q.forEach((q, i) => { if (i < TEST_LEN && Math.floor(i / ROUND) === r) by[q.s].push(i); });
+      else for (const sec of Object.keys(by)) {
+        const pool = Q.map((q, i) => i).filter((i) => tierOf(i) === r && Q[i].s === sec);
+        const pinned = pool.filter((i) => Q[i].type === "side"), rest = shuffle(pool.filter((i) => Q[i].type !== "side"), rand);
+        by[sec] = shuffle([...pinned, ...rest.slice(0, QUOTA[r][sec] - pinned.length)], rand);
+      }
+      const keys = rand ? shuffle(["econ", "ethics", "world"], rand) : ["econ", "ethics", "world"]; let k = 0;
+      while (keys.some((x) => by[x].length)) { const x = keys[k++ % 3]; if (by[x].length) order.push(by[x].shift()); }
+    }
+    return order;
   }
+  const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);
 
   /* ───── State ───── */
   let S = store.get("pc_state", null);
-  if (!S || !Array.isArray(S.ans) || S.ans.length !== Q.length) S = { ans: Array(Q.length).fill(null), pos: 0, done: 0 };
+  if (S && Array.isArray(S.ans) && S.ans.length < Q.length && S.ans.length === TEST_LEN) { S.ans = [...S.ans, ...Array(Q.length - S.ans.length).fill(null)]; S.seed = S.seed || 0; }
+  if (!S || !Array.isArray(S.ans) || S.ans.length !== Q.length) S = { ans: Array(Q.length).fill(null), pos: 0, done: 0, seed: newSeed() };
+  if (S.seed === undefined) S.seed = S.pos ? 0 : newSeed();
+  let ORDER = buildOrder(S.seed);
   const save = () => store.set("pc_state", S);
   const answeredCount = () => S.ans.filter((v) => v !== null).length;
-  const resetAll = () => { S = { ans: Array(Q.length).fill(null), pos: 0, done: 0 }; save(); };
+  const resetAll = () => { S = { ans: Array(Q.length).fill(null), pos: 0, done: 0, seed: newSeed() }; ORDER = buildOrder(S.seed); save(); };
 
   /* ───── Scoring ───── */
   function compute(ans) {
@@ -401,7 +419,7 @@
           <h1>Find where you <em>really</em> stand.</h1>
           <p class="lead">The old political compass has two lines. Policompass measures five: economy, authority, ethics, sovereignty and geopolitics. Then it shows you the leaders, parties and countries, past and present, that think like you.</p>
           <div class="row">
-            <a class="btn primary" href="#/test">${n ? (n >= Q.length ? "See your results" : `Resume test · ${n}/${Q.length}`) : "Start the test"}</a>
+            <a class="btn primary" href="#/test">${n ? (S.pos >= TEST_LEN ? "See your results" : `Resume test · ${S.pos}/${TEST_LEN}`) : "Start the test"}</a>
             <a class="btn" href="#/compare">Compare with someone</a>
           </div>
           <p class="small muted">Free · no sign-up · answers stay on your device</p>
@@ -413,7 +431,7 @@
       </section>
 
       <section class="strip">
-        <div><b>5</b><span>independent axes</span></div><div><b>${Q.length}</b><span>original questions</span></div><div><b>${FIG.length}</b><span>political figures</span></div><div><b>${PARTY.length}</b><span>parties worldwide</span></div><div><b>${CTRY.length + HIST.length}</b><span>countries, past & present</span></div>
+        <div><b>5</b><span>independent axes</span></div><div><b>${Q.length}</b><span>questions in the bank</span></div><div><b>${FIG.length}</b><span>political figures</span></div><div><b>${PARTY.length}</b><span>parties worldwide</span></div><div><b>${CTRY.length + HIST.length}</b><span>countries, past & present</span></div>
       </section>
 
       <section class="block">
@@ -449,14 +467,14 @@
   }
 
   function viewTest() {
-    if (S.pos >= Q.length) { location.hash = "#/results"; return; }
+    if (S.pos >= TEST_LEN) { location.hash = "#/results"; return; }
     const qi = ORDER[S.pos], q = Q[qi], round = Math.floor(S.pos / ROUND), sec = SECTIONS[q.s];
     const side = q.type === "side", labels = side ? q.labels : LIKERT;
     const st = side ? STANCES.find((x) => x.id === q.tag) : null;
     const cur = S.ans[qi], live = compute(S.ans);
     app.innerHTML = `<div class="page test">
       <div class="prog">${[...Array(ROUNDS)].map((_, r) => `<div class="seg"><i style="width:${clamp((S.pos - r * ROUND) / ROUND, 0, 1) * 100}%"></i></div>`).join("")}</div>
-      <div class="prog-meta"><span>Round ${round + 1} of ${ROUNDS} · ${["Foundations", "Depth", "Hard trade-offs"][round] || ""}</span><span>${S.pos + 1} / ${Q.length}</span></div>
+      <div class="prog-meta"><span>Round ${round + 1} of ${ROUNDS} · ${["Foundations", "Depth", "Hard trade-offs"][round] || ""}</span><span>${S.pos + 1} / ${TEST_LEN}</span></div>
       <div class="qcard swap">
         <span class="chip"><i style="background:${sec.color}"></i>${sec.name}${side ? " · Geopolitics" : ""}</span>
         <h2>${withTerms(q.t)}</h2>
@@ -514,9 +532,9 @@
     busy = true;
     setTimeout(() => {
       busy = false; S.pos++;
-      if (S.pos % ROUND === 0 || S.pos >= Q.length) {
+      if (S.pos % ROUND === 0 || S.pos >= TEST_LEN) {
         S.done = Math.max(S.done, Math.ceil(S.pos / ROUND)); save();
-        location.hash = S.pos >= Q.length ? (getEx() ? "#/results" : "#/extras/results") : `#/checkpoint/${S.pos / ROUND}`;
+        location.hash = S.pos >= TEST_LEN ? (getEx() ? "#/results" : "#/extras/results") : `#/checkpoint/${S.pos / ROUND}`;
       } else { save(); viewTest(); }
     }, btn ? 160 : 0);
   }
@@ -782,7 +800,7 @@
           <h3>Why another compass?</h3>
           <p>The classic political compass squeezes everything into left vs right and libertarian vs authoritarian. But much of modern politics happens elsewhere: culture wars, nationalism vs globalism, and which side of a world conflict you're on. Two people at the same point on the old chart can disagree on Ukraine, immigration and religion.</p>
           <h3>How scoring works</h3>
-          <p>Each of the ${Q.length} statements carries weights on one or more axes. "Strongly agree" counts +2 and "strongly disagree" −2, multiplied by each weight. Your axis score is the weighted total divided by the maximum possible, from −100 to +100. Skipped questions don't count.</p>
+          <p>Each test draws 150 statements from a bank of ${Q.length}, in a different order each time. Every statement carries weights on one or more axes. "Strongly agree" counts +2 and "strongly disagree" −2, multiplied by each weight. Your axis score is the weighted total divided by the maximum possible, from −100 to +100. Skipped questions don't count.</p>
           <p><b>Precision:</b> your confidence band narrows with the square root of the evidence on each axis, so each 50-question round sharpens the result.</p>
           <p><b>Matching:</b> figures, parties, countries and ideologies are positioned on all five axes, and we find the closest by five-dimensional distance. Raw averages bunch toward the centre, so scores are stretched slightly before comparison.</p>
           <p><b>General stances and religion:</b> at the end you can set five pro/anti sliders and your religion. The sliders are added to the match, and anyone with a documented record of hostility toward your faith (party platforms, policies or persecution) is flagged and drops down your list.</p>
