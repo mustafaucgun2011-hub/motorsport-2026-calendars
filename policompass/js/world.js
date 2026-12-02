@@ -106,6 +106,60 @@
     H("Shah's Iran", "1953–1979", "Flag_of_Iran_(1964–1980).svg", [25, 85, -10, 40, -80], "Pro-Western monarchy with rapid secular modernisation."),
   ];
 
+
+  /* General stances asked at the end of the test. An entity's value is estimated from its five-axis position:
+     w = weights on [economy, authority, ethics, sovereignty, geopolitics]. */
+  window.PC_TOPICS = [
+    { id: "env", name: "Climate & environment action", anti: "Anti", pro: "Pro", w: [-0.65, 0, -0.4, -0.25, 0] },
+    { id: "mkt", name: "Free-market capitalism", anti: "Anti", pro: "Pro", w: [1, 0, 0, 0, 0] },
+    { id: "imm", name: "Immigration", anti: "Anti", pro: "Pro", w: [0, 0, -0.3, -0.85, 0] },
+    { id: "rel", name: "Religion in public life", anti: "Anti", pro: "Pro", w: [0, 0.15, 0.85, 0, 0] },
+    { id: "ord", name: "Strong military & law and order", anti: "Anti", pro: "Pro", w: [0, 0.6, 0, 0.4, 0] },
+  ];
+  window.PC_RELIGIONS = [
+    ["islam", "Muslim", "Islam"], ["christianity", "Christian", "Christianity"], ["judaism", "Jewish", "Judaism"], ["hinduism", "Hindu", "Hinduism"],
+    ["buddhism", "Buddhist", "Buddhism"], ["sikhism", "Sikh", "Sikhism"], ["other", "Another faith", "your faith"], ["none", "Not religious", "non-believers"], ["skip", "Prefer not to say", ""],
+  ];
+  /* Documented hostility toward a religion: party platforms, policies or persecution. "all" = hostile to religion in general
+     (state atheism), so it applies to any believer. Keys: "p:" party, "f:" figure, "c:" country, "h:" historical state. */
+  const ALL_FAITHS = ["islam", "christianity", "judaism", "hinduism", "buddhism", "sikhism", "other"];
+  const each = (list, why) => Object.fromEntries(list.map((r) => [r, why]));
+  window.PC_CONFLICTS = {
+    "p:Party for Freedom": { islam: "Calls for banning the Quran, closing mosques and ending immigration from Muslim countries." },
+    "p:Alternative for Germany": { islam: "Its manifesto says Islam does not belong to Germany and calls for banning minarets." },
+    "p:National Rally": { islam: "Proposes banning the Islamic headscarf in public spaces." },
+    "p:Vox": { islam: "Campaigns against what it calls the 'Islamisation' of Spain and against new mosques." },
+    "p:Fidesz": { islam: "Rejects Muslim immigration as a threat to 'Christian Europe'." },
+    "p:Bharatiya Janata Party": { islam: "Widely criticised for anti-Muslim policies such as the Citizenship Amendment Act." },
+    "p:Chinese Communist Party": { all: "Tightly controls religion; mass detention of Uyghur Muslims and restrictions on churches and Tibetan Buddhism." },
+    "p:Workers' Party of Korea": { all: "Religious practice is effectively banned and believers are persecuted." },
+    "f:Marine Le Pen": { islam: "Proposes banning the Islamic headscarf in public spaces." },
+    "f:Viktor Orbán": { islam: "Rejects Muslim immigration as a threat to 'Christian Europe'." },
+    "f:Narendra Modi": { islam: "Widely criticised for anti-Muslim policies such as the Citizenship Amendment Act." },
+    "f:Donald Trump": { islam: "Called for a ban on Muslims entering the US; ordered the 2017 travel ban on several Muslim-majority countries." },
+    "f:Xi Jinping": { all: "Oversaw mass detention of Uyghur Muslims and tightened control over all religions." },
+    "f:Kim Jong Un": { all: "Religious practice is effectively banned and believers are persecuted." },
+    "f:Joseph Stalin": { all: "Waged campaigns against religion: churches, mosques and synagogues closed, clergy killed." },
+    "f:Vladimir Lenin": { all: "Led an anti-religious campaign against the church and clergy." },
+    "f:Mao Zedong": { all: "The Cultural Revolution destroyed temples, mosques and churches." },
+    "f:Ali Khamenei": { none: "Theocracy with apostasy and blasphemy laws.", other: "Baháʼís and other minorities are persecuted." },
+    "f:Ruhollah Khomeini": { none: "Founded a theocracy with apostasy and blasphemy laws.", other: "Baháʼís and other minorities were persecuted." },
+    "c:China": { all: "Tight state control of religion; mass detention of Uyghur Muslims." },
+    "c:North Korea": { all: "Religious practice is effectively banned." },
+    "c:Iran": { none: "Apostasy and blasphemy are capital crimes.", other: "Baháʼís are persecuted." },
+    "c:Saudi Arabia": { ...each(["christianity", "judaism", "hinduism", "buddhism", "sikhism", "other"], "Public worship by non-Muslims is banned."), none: "Atheism is legally classed as terrorism." },
+    "h:Soviet Union": { all: "State atheism: places of worship closed and clergy persecuted." },
+    "h:Maoist China": { all: "Religion suppressed; the Cultural Revolution destroyed places of worship." },
+    "h:East Germany": { all: "State atheism that discriminated against believers." },
+    "h:Democratic Kampuchea": { all: "Religion abolished; monks, Cham Muslims and Christians killed." },
+    "h:Nazi Germany": { judaism: "Murdered six million Jews in the Holocaust." },
+    "h:Fascist Italy": { judaism: "The 1938 racial laws stripped Jews of their rights." },
+    "h:Russian Empire": { judaism: "Pogroms and the Pale of Settlement targeted Jews." },
+    "h:Jacobin France": { christianity: "The dechristianisation campaign closed churches and executed priests." },
+    "h:Revolutionary Catalonia": { christianity: "Thousands of priests and nuns were killed and churches burned." },
+  };
+  window.PC_ALL_FAITHS = ALL_FAITHS;
+
   // Portrait lookups use the English Wikipedia article; only names that don't resolve directly need an entry.
   window.PC_WIKI = { "Lula da Silva": "Luiz Inácio Lula da Silva", "Mahatma Gandhi": "Mahatma Gandhi", "Kim Jong Un": "Kim Jong Un" };
 })();

@@ -3,6 +3,7 @@
   const Q = window.PC_QUESTIONS, IDEO = window.PC_IDEOLOGIES, FAM = window.PC_FAMILIES;
   const FIG = window.PC_FIGURES, CTRY = window.PC_COUNTRIES, STANCES = window.PC_STANCES;
   const PARTY = window.PC_PARTIES || [], HIST = window.PC_HISTORY || [], WIKI = window.PC_WIKI || {};
+  const TOPICS = window.PC_TOPICS || [], RELIGIONS = window.PC_RELIGIONS || [], CONFLICTS = window.PC_CONFLICTS || {};
   const ROUND = 50, ROUNDS = Math.ceil(Q.length / ROUND);
   const AXES = [
     { k: "e", name: "Economy", neg: "Collective", pos: "Market", cn: "#E5484D", cp: "#3E63DD", q: "Who should own and direct economic life: the community or the market?" },
@@ -92,6 +93,8 @@
     h: HIST.map((x, i) => ({ ...x, kind: "hist", tok: "h." + i, sub: `${x.years} · ${x.system}` })),
     i: IDEO.map((x) => ({ ...x, kind: "ideo", tok: "i." + x.id, sub: x.tagline })),
   };
+  const KIND_KEY = { fig: "f", party: "p", ctry: "c", hist: "h" };
+  Object.values(ENT).flat().forEach((x) => { const c = CONFLICTS[`${KIND_KEY[x.kind]}:${x.name}`]; if (c) x.conf = c; });
   const KIND_NAME = { fig: "Figure", party: "Party", ctry: "Country", hist: "Historical state", ideo: "Ideology", you: "You", friend: "Friend" };
 
   /* Interleave sections inside each round so questions alternate Economy / Ethics / World. */
@@ -137,6 +140,26 @@
   const dist = (a, b) => Math.sqrt(a.reduce((t, x, i) => t + (x - b[i]) ** 2, 0));
   const matchPct = (d) => Math.round(100 * Math.exp(-d / 110));
   const nearestTo = (list, p, n = 5) => list.map((x) => ({ x, d: dist(p, x.pos) })).sort((a, b) => a.d - b.d).slice(0, n).map((r) => ({ ...r, pct: matchPct(r.d) }));
+  /* Extras: five general stance sliders + religion, saved on this device only (never in share links). */
+  const getEx = () => store.get("pc_extra", null);
+  const topicsOf = (pos) => TOPICS.map((t) => Math.round(clamp(t.w.reduce((a, w, i) => a + w * pos[i], 0) * 1.25, -100, 100)));
+  const relName = (id) => (RELIGIONS.find((r) => r[0] === id) || [])[2] || "";
+  function conflictFor(x, ex = getEx()) {
+    const rel = ex && ex.rel;
+    if (!x.conf || !rel || rel === "skip") return null;
+    if (x.conf[rel]) return { rel, why: x.conf[rel] };
+    if (x.conf.all && rel !== "none") return { rel, why: x.conf.all };
+    return null;
+  }
+  const TOPIC_W = 0.6, CONFLICT_D = 60;
+  function myDist(P, x, ex = getEx()) {
+    let sq = P.reduce((t, v, i) => t + (v - x.pos[i]) ** 2, 0), n = 5;
+    if (ex && Array.isArray(ex.t)) { const tv = topicsOf(x.pos); ex.t.forEach((v, i) => { if (v !== null && v !== undefined) { sq += TOPIC_W * (v - tv[i]) ** 2; n += TOPIC_W; } }); }
+    return Math.sqrt((sq / n) * 5) + (conflictFor(x, ex) ? CONFLICT_D : 0);
+  }
+  // Your own matches: axes + stance sliders + religion conflicts.
+  const nearestMe = (list, P, n = 5) => { const ex = getEx(); return list.map((x) => ({ x, d: myDist(P, x, ex), conf: conflictFor(x, ex) })).sort((a, b) => a.d - b.d).slice(0, n).map((r) => ({ ...r, pct: matchPct(r.d) })); };
+  const confTag = (c) => (c ? `<span class="warn" title="${esc(c.why)}">⚠ Hostile to ${esc(relName(c.rel))}</span>` : "");
   const PREC_LABEL = (p) => (p < 60 ? "Rough read" : p < 75 ? "Sharpening" : p < 85 ? "Focused" : "High definition");
 
   /* Share code: 5 scores (+100 → 0..200) + precision, base36 */
@@ -174,12 +197,12 @@
   const eraTag = (o) => (o.era ? `<span class="era ${o.era}">${o.era === "past" ? "Historical" : "Current"}</span>` : "");
   function matchRow(r, link = true) {
     const o = r.x;
-    const inner = `${avatar(o)}<div class="mt"><div class="nm">${esc(o.name)} ${o.kind === "fig" ? eraTag(o) : ""}</div><div class="rl">${esc(o.sub || "")}</div></div><div class="pct"><b>${r.pct}%</b><span class="meter"><i style="width:${r.pct}%"></i></span></div>`;
+    const inner = `${avatar(o)}<div class="mt"><div class="nm">${esc(o.name)} ${o.kind === "fig" ? eraTag(o) : ""}</div><div class="rl">${esc(o.sub || "")}</div>${confTag(r.conf)}</div><div class="pct"><b>${r.pct}%</b><span class="meter"><i style="width:${r.pct}%"></i></span></div>`;
     return link ? `<a class="match" href="#/compare/me/${o.tok}" title="Compare with ${esc(o.name)}">${inner}</a>` : `<div class="match">${inner}</div>`;
   }
   function personCard(r) {
     const o = r.x;
-    return `<a class="pcard" href="#/compare/me/${o.tok}">${avatar(o, "lg")}<div class="pn">${esc(o.name)}</div><div class="pr">${esc(o.sub || "")}</div><div class="pp">${r.pct}%<small>match</small></div></a>`;
+    return `<a class="pcard" href="#/compare/me/${o.tok}">${avatar(o, "lg")}<div class="pn">${esc(o.name)}</div><div class="pr">${esc(o.sub || "")}</div>${confTag(r.conf)}<div class="pp">${r.pct}%<small>match</small></div></a>`;
   }
 
   function bipolar(ax, val, m) {
@@ -321,7 +344,48 @@
     text.push(ia === ib ? `<b>Same ideology family:</b> both map closest to <a href="#/learn/${ia.id}">${esc(ia.name)}</a>.` : `<b>Ideologies:</b> ${esc(A.name)} ${mapA} to <a href="#/learn/${ia.id}">${esc(ia.name)}</a>; ${esc(B.name)} maps to <a href="#/learn/${ib.id}">${esc(ib.name)}</a>.`);
     const mid = A.pos.map((v, i) => (v + B.pos[i]) / 2);
     const bridge = nearestTo([...ENT.f, ...ENT.p].filter((x) => x.name !== A.name && x.name !== B.name), mid, 3);
+    const ex = getEx();
+    [[A, B], [B, A]].forEach(([me, o]) => { if (me.kind !== "you") return; const c = conflictFor(o, ex); if (c) text.unshift(`<b>Religion:</b> ${esc(o.name)} has a record of hostility to ${esc(relName(c.rel))}. ${esc(c.why)}`); });
     return { rows, agree, verdict, text, bridge, ia, ib };
+  }
+
+  /* ───── Extras: general stances + religion ───── */
+  const LEVELS = ["Strongly anti", "Anti", "Neutral", "Pro", "Strongly pro"];
+  const lvl = (v) => LEVELS[clamp(Math.round(v / 50) + 2, 0, 4)];
+  function extrasBlock(ex, party, shown) {
+    if (!ex) return `<section class="card sec ex-cta"><div><span class="eyebrow">Sharpen your matches</span><h3>Five quick stances and your religion</h3><p class="muted">Set where you stand on the environment, the economy, immigration, religion in public life and law and order, and tell us your religion so we can flag parties and leaders hostile to it. It takes 30 seconds and stays on this device.</p></div><a class="btn primary" href="#/extras/results">Add them</a></section>`;
+    const pt = party ? topicsOf(party.pos) : null;
+    const flagged = shown.filter((r) => r.conf);
+    const seen = new Set();
+    const uniq = flagged.filter((r) => !seen.has(r.x.tok) && seen.add(r.x.tok));
+    return `<section class="card sec"><div class="sec-head"><div><span class="eyebrow">Your general stances</span><h3>Where you stand, in general</h3></div><a class="btn sm" href="#/extras/results">Edit</a></div>
+      ${pt ? `<div class="legend" style="margin-bottom:14px"><span><i style="background:var(--you)"></i>You</span><span><i style="background:var(--dim)"></i>${esc(party.name)} (estimated)</span></div>` : ""}
+      <div class="grid g2 ex-grid">${TOPICS.map((t, i) => { const v = ex.t[i]; return `<div class="exs"><div class="h"><span>${t.anti}</span><b>${t.name}</b><span>${t.pro}</span></div><div class="t"><span class="c"></span>${pt ? `<i class="them" style="left:${(pt[i] + 100) / 2}%"></i>` : ""}<i class="me" style="left:${(v + 100) / 2}%"></i></div><div class="v">${lvl(v)}</div></div>`; }).join("")}</div>
+      <div class="ex-rel"><b>Religion:</b> ${esc((RELIGIONS.find((r) => r[0] === ex.rel) || [, "Not given"])[1])}
+        ${ex.rel && ex.rel !== "skip" ? (uniq.length ? `<p class="muted small">We lowered the match for anyone with a record of hostility to ${esc(relName(ex.rel))}: ${uniq.map((r) => `<span class="inl" title="${esc(r.conf.why)}">${avatar(r.x, "xs")}${esc(r.x.name)}</span>`).join(" · ")}. Hover a name to see why.</p>` : `<p class="muted small">None of your top matches has a record of hostility to ${esc(relName(ex.rel))}.</p>`) : ""}</div>
+    </section>`;
+  }
+  function viewExtras(back) {
+    const ex = getEx() || { t: TOPICS.map(() => 0), rel: "" };
+    const ret = back === "results" ? "#/results" : back ? `#/checkpoint/${encodeURIComponent(back)}` : "#/results";
+    app.innerHTML = `<div class="page test">
+      <span class="eyebrow">Final step · optional</span>
+      <h1 style="font-size:clamp(36px,5vw,54px);margin:10px 0 8px">In general, where do you stand?</h1>
+      <p class="lead" style="margin-top:0">Five big topics, pro or anti. These are added to your answers when we match you with figures, parties and countries.</p>
+      <div class="card ex-form">${TOPICS.map((t, i) => `<div class="exf"><div class="h"><b>${t.name}</b><span id="lv${i}">${lvl(ex.t[i] ?? 0)}</span></div>
+        <input type="range" min="-2" max="2" step="1" value="${Math.round((ex.t[i] ?? 0) / 50)}" data-i="${i}" aria-label="${t.name}"/><div class="ends"><span>${t.anti}</span><span>${t.pro}</span></div></div>`).join("")}</div>
+      <div class="card ex-form"><div class="exf"><div class="h"><b>What is your religion?</b></div>
+        <p class="muted small" style="margin:4px 0 12px">Used only to flag parties, leaders and states with a record of hostility toward your faith, and to lower how well they match you. Stays on this device and is never put in share links.</p>
+        <div class="rel-pick">${RELIGIONS.map(([id, label]) => `<label class="chip rel ${ex.rel === id ? "on" : ""}"><input type="radio" name="rel" value="${id}" ${ex.rel === id ? "checked" : ""}/>${label}</label>`).join("")}</div></div></div>
+      <div class="test-actions"><a class="linkbtn" href="${ret}">Skip for now</a><button class="btn primary" id="exsave">See my results</button></div>
+    </div>`;
+    app.querySelectorAll("input[type=range]").forEach((r) => (r.oninput = () => ($("#lv" + r.dataset.i).textContent = lvl(+r.value * 50))));
+    app.querySelectorAll("input[name=rel]").forEach((r) => (r.onchange = () => app.querySelectorAll(".chip.rel").forEach((c) => c.classList.toggle("on", c.contains(r) && r.checked))));
+    $("#exsave").onclick = () => {
+      const t = [...app.querySelectorAll("input[type=range]")].map((r) => +r.value * 50);
+      const rel = (app.querySelector("input[name=rel]:checked") || {}).value || "skip";
+      store.set("pc_extra", { t, rel }); location.hash = ret;
+    };
   }
 
   /* ───── Views ───── */
@@ -421,7 +485,7 @@
       busy = false; S.pos++;
       if (S.pos % ROUND === 0 || S.pos >= Q.length) {
         S.done = Math.max(S.done, Math.ceil(S.pos / ROUND)); save();
-        location.hash = S.pos >= Q.length ? "#/results" : `#/checkpoint/${S.pos / ROUND}`;
+        location.hash = S.pos >= Q.length ? (getEx() ? "#/results" : "#/extras/results") : `#/checkpoint/${S.pos / ROUND}`;
       } else { save(); viewTest(); }
     }, btn ? 160 : 0);
   }
@@ -443,8 +507,9 @@
     if (mode !== "shared") store.set("pc_last", R.vec);
     const P = stretch(R.vec);
     const done = mode === "shared" ? R.done : ckpt || Math.ceil(answeredCount() / ROUND);
-    const ideos = nearestTo(ENT.i, P, 3), figs = nearestTo(ENT.f, P, 8), parties = nearestTo(ENT.p, P, 6);
-    const ctry = nearestTo(ENT.c, P, 6), hist = nearestTo(ENT.h, P, 6);
+    const near = mode === "shared" ? nearestTo : nearestMe, ex = mode === "shared" ? null : getEx();
+    const ideos = nearestTo(ENT.i, P, 3), figs = near(ENT.f, P, 8), parties = near(ENT.p, P, 6);
+    const ctry = near(ENT.c, P, 6), hist = near(ENT.h, P, 6);
     const top = ideos[0].x, fam = FAM.find((f) => f.id === top.fam);
     const showStances = R.stances.filter((s) => s.val !== null);
     const label = ckpt ? `Checkpoint ${ckpt} of ${ROUNDS} · ${ckpt * ROUND} questions` : mode === "shared" ? "Shared result" : `Full results · ${answeredCount()} questions`;
@@ -469,7 +534,7 @@
         <div class="fp-wrap">${fingerprint(R.vec, top.color, top.pos)}<p class="cap">Solid: ${mode === "shared" ? "this result" : "you"} · dashed: ${esc(top.name)}</p></div>
       </section>
 
-      ${ckpt && ckpt < ROUNDS ? `<div class="ckpt"><div><h3>Round ${ckpt} complete</h3><p class="muted">Round ${ckpt + 1} (${["", "Depth", "Hard trade-offs"][ckpt]}) asks ${ROUND} tougher questions and tightens your confidence bands.</p></div><div class="row"><a class="btn primary" href="#/test">Continue to Q${ckpt * ROUND + 1}</a><a class="btn sm ghost" href="#/results">Stop here</a></div></div>` : ""}
+      ${ckpt && ckpt < ROUNDS ? `<div class="ckpt"><div><h3>Round ${ckpt} complete</h3><p class="muted">Round ${ckpt + 1} (${["", "Depth", "Hard trade-offs"][ckpt]}) asks ${ROUND} tougher questions and tightens your confidence bands.</p></div><div class="row"><a class="btn primary" href="#/test">Continue to Q${ckpt * ROUND + 1}</a><a class="btn sm ghost" href="${getEx() ? "#/results" : "#/extras/results"}">Stop here</a></div></div>` : ""}
 
       <section class="card sec"><div class="sec-head"><h3>Your five axes</h3><span class="chip">Shaded band = confidence</span></div>
         <div class="bars">${AXES.map((a) => bipolar(a, R.scores[a.k], R.margin[a.k])).join("")}</div></section>
@@ -487,6 +552,8 @@
       </div>
 
       <section class="card sec">${govBlock(P)}</section>
+
+      ${mode === "shared" ? "" : extrasBlock(ex, parties[0] && parties[0].x, [...figs, ...parties, ...ctry, ...hist])}
 
       <section class="card sec"><div class="sec-head"><div><span class="eyebrow">Comparative analysis</span><h3>How ${mode === "shared" ? "this result compares" : "you compare"}</h3></div><a class="btn sm" href="#/compare">Open compare tool</a></div>
         <div class="qcmp">${quick.map((o) => { const A = analysis(me, o); return `<a class="qc" href="#/compare/${mode === "shared" ? "r." + esc(arg) : "me"}/${o.tok}">${avatar(o)}<div><div class="nm">${esc(o.name)}</div><div class="rl">${KIND_NAME[o.kind]} · ${A.verdict[0]}</div></div><b>${A.agree}%</b></a>`; }).join("")}</div>
@@ -577,10 +644,10 @@
     </div></div>`;
     const draw = () => {
       const q = $("#ps").value.toLowerCase(), c = $("#pc").value;
-      let list = ENT.p.filter((p) => (!c || p.sub === c) && (p.name + p.short + p.sub).toLowerCase().includes(q)).map((x) => ({ x, pct: P ? matchPct(dist(P, x.pos)) : null }));
+      let list = ENT.p.filter((p) => (!c || p.sub === c) && (p.name + p.short + p.sub).toLowerCase().includes(q)).map((x) => ({ x, pct: P ? matchPct(myDist(P, x)) : null, conf: P ? conflictFor(x) : null }));
       if (P) list.sort((a, b) => b.pct - a.pct);
-      $("#pg").innerHTML = list.map(({ x, pct }) => { const ide = nearestTo(ENT.i, x.pos, 1)[0].x;
-        return `<a class="card party" href="#/compare/${P ? "me" : "-"}/${x.tok}">${avatar(x, "lg")}<div class="pt"><div class="nm">${esc(x.name)}</div><div class="rl">${flagImg(x.flag, "fl-s")} ${esc(x.sub)} · ${esc(x.short)}</div><p>${esc(x.note)}</p><span class="chip"><i style="background:${ide.color}"></i>${esc(ide.name)}</span></div>${pct !== null ? `<div class="pp">${pct}%<small>match</small></div>` : ""}</a>`; }).join("") || `<p class="muted">No parties found.</p>`;
+      $("#pg").innerHTML = list.map(({ x, pct, conf }) => { const ide = nearestTo(ENT.i, x.pos, 1)[0].x;
+        return `<a class="card party" href="#/compare/${P ? "me" : "-"}/${x.tok}">${avatar(x, "lg")}<div class="pt"><div class="nm">${esc(x.name)}</div><div class="rl">${flagImg(x.flag, "fl-s")} ${esc(x.sub)} · ${esc(x.short)}</div><p>${esc(x.note)}</p>${confTag(conf)}<span class="chip"><i style="background:${ide.color}"></i>${esc(ide.name)}</span></div>${pct !== null ? `<div class="pp">${pct}%<small>match</small></div>` : ""}</a>`; }).join("") || `<p class="muted">No parties found.</p>`;
     };
     $("#ps").oninput = draw; $("#pc").onchange = draw; draw();
   }
@@ -678,7 +745,7 @@
 
   function viewAbout() {
     app.innerHTML = `<div class="page"><div class="wrap">
-      <section class="detail-hero about-hero"><div><span class="eyebrow">About</span><h1>Made by <span class="m3">M3</span></h1><p class="lead">Policompass is an independent project that shows people their politics in more depth than a two-line chart, and teaches along the way.</p></div><div class="m3-badge" aria-hidden="true">M3</div></section>
+      <section class="detail-hero"><span class="eyebrow">About</span><h1>About Policompass</h1><p class="lead">A free political compass that goes past the usual two lines. It measures five axes, matches you with real figures, parties and countries, and explains what the result means.</p></section>
       <div class="grid g2">
         <div class="card prose">
           <h3>Why another compass?</h3>
@@ -686,7 +753,8 @@
           <h3>How scoring works</h3>
           <p>Each of the ${Q.length} statements carries weights on one or more axes. "Strongly agree" counts +2 and "strongly disagree" −2, multiplied by each weight. Your axis score is the weighted total divided by the maximum possible, from −100 to +100. Skipped questions don't count.</p>
           <p><b>Precision:</b> your confidence band narrows with the square root of the evidence on each axis, so each 50-question round sharpens the result.</p>
-          <p><b>Matching:</b> figures, parties, countries and ideologies are positioned on all five axes. We find the closest by five-dimensional distance. Raw averages bunch toward the centre, so scores are stretched slightly before comparison.</p>
+          <p><b>Matching:</b> figures, parties, countries and ideologies are positioned on all five axes, and we find the closest by five-dimensional distance. Raw averages bunch toward the centre, so scores are stretched slightly before comparison.</p>
+          <p><b>General stances and religion:</b> at the end you can set five pro/anti sliders and your religion. The sliders are added to the match, and anyone with a documented record of hostility toward your faith (party platforms, policies or persecution) is flagged and drops down your list.</p>
           <p><b>Comparisons:</b> agreement is 100 minus the average gap between two profiles across the five axes, halved to a 0–100 scale.</p>
         </div>
         <div class="card prose">
@@ -695,10 +763,10 @@
           <h3>Honest disclaimer</h3>
           <p>No quiz can capture a person. Positions of figures, parties and countries are editorial estimates from public records, platforms and rhetoric. Historical states are read against the blocs of their own era. Use Policompass to start conversations, not to label people.</p>
           <h3>Images & privacy</h3>
-          <p>Portraits and party logos load from Wikipedia and Wikimedia Commons; flags from flagcdn. Your answers stay in your browser, and share links contain only your five scores.</p>
+          <p>Portraits and party logos load from Wikipedia and Wikimedia Commons; flags from flagcdn. Your answers, stances and religion stay in your browser. Share links contain only your five scores.</p>
         </div>
       </div>
-      <div class="card roadmap"><div><span class="eyebrow">Roadmap</span><h3>Coming next: the Religion module and accounts</h3></div><a class="btn primary" href="#/test">Take the test</a></div>
+      <div class="credit"><img src="m3-logo.svg" alt="M3" width="28" height="28"/><span>Created by M3</span></div>
     </div></div>`;
   }
 
@@ -716,7 +784,7 @@
     const h = location.hash.replace(/^#\/?/, "");
     const [r, arg, arg2] = h.split("/");
     document.body.classList.remove("nav-open"); tip.classList.remove("on");
-    const navKey = r === "checkpoint" || r === "results" || r === "r" ? "test" : r;
+    const navKey = r === "checkpoint" || r === "results" || r === "r" || r === "extras" ? "test" : r;
     document.querySelectorAll(".nav-links a").forEach((a) => a.classList.toggle("on", a.dataset.r === navKey));
     window.scrollTo(0, 0);
     const clean = (t) => (t && t !== "-" ? decodeURIComponent(t) : null);
@@ -731,9 +799,10 @@
       case "atlas": viewAtlas(); break;
       case "about": viewAbout(); break;
       case "account": viewAccount(); break;
+      case "extras": viewExtras(arg); break;
       default: viewHome();
     }
-    const titles = { test: "Test", learn: "Ideologies", atlas: "World atlas", about: "About", account: "Account", results: "Your results", checkpoint: "Checkpoint", compare: "Compare", parties: "Parties", r: "Shared result" };
+    const titles = { test: "Test", learn: "Ideologies", atlas: "World atlas", about: "About", account: "Account", results: "Your results", checkpoint: "Checkpoint", compare: "Compare", parties: "Parties", r: "Shared result", extras: "Your stances" };
     document.title = titles[r] ? `${titles[r]} · Policompass` : "Policompass: find where you really stand";
   }
   addEventListener("hashchange", route);
