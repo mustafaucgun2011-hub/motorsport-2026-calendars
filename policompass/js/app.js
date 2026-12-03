@@ -712,7 +712,7 @@
         <div class="grid g2"><section class="card sec"><p class="eyebrow">${esc(A.name)}</p>${govBlock(A.pos, true)}</section><section class="card sec"><p class="eyebrow">${esc(B.name)}</p>${govBlock(B.pos, true)}</section></div>`;
     } else if (!store.get("pc_last", null) && !A) {
       out = `<div class="card empty"><h3>Take the test to compare yourself</h3><p class="muted">Or pick any two figures, parties or countries above to compare them with each other.</p><a class="btn primary" href="#/test">Start the test</a></div>`;
-    } else out = `<div class="card empty"><h3>Pick someone to compare with</h3><p class="muted">Choose from ${FIG.length} figures, ${PARTY.length} parties, ${CTRY.length + HIST.length} countries and ${IDEO.length} ideologies, or paste a friend's link.</p></div>`;
+    } else out = `<div class="card empty"><h3>Pick someone to compare with</h3><p class="muted">Choose from ${FIG.length} figures, ${PARTY.length} parties, ${CTRY.length + HIST.length} countries and ${IDEO.length} ideologies, or enter a friend's code.</p></div>`;
     app.innerHTML = `<div class="page"><div class="wrap">
       <section class="detail-hero"><span class="eyebrow">Compare</span><h1>Side by side</h1><p class="lead">Compare yourself with a friend, a leader, a party or a country, or compare any two of them with each other.</p></section>
       <div class="pickers card"><label>First<select id="pa">${pickerOptions(ta)}</select></label><button class="btn sm ghost" id="swap" title="Swap">⇄</button><label>Second<select id="pb">${pickerOptions(tb)}</select></label>
@@ -853,7 +853,7 @@
           <h3>Honest disclaimer</h3>
           <p>No quiz can capture a person. Positions of figures, parties and countries are editorial estimates from public records, platforms and rhetoric. Historical states are read against the blocs of their own era. Use Policompass to start conversations, not to label people.</p>
           <h3>Images & privacy</h3>
-          <p>Portraits and party logos load from Wikipedia and Wikimedia Commons; flags from flagcdn. Your answers, stances and religion stay in your browser. Share links contain only your five scores.</p>
+          <p>Portraits and party logos load from Wikipedia and Wikimedia Commons; flags from flagcdn. Your answers, stances and religion stay in your browser. Share links and codes contain only your five scores and how many rounds you finished.</p>
         </div>
       </div>
       <div class="credit"><img src="m3-logo.svg" alt="M3" width="28" height="28"/><span>Created by M3</span></div>
