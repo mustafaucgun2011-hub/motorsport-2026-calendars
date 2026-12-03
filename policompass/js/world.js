@@ -160,6 +160,170 @@
   };
   window.PC_ALL_FAITHS = ALL_FAITHS;
 
+
+  /* More parties: country is given explicitly so countries outside the country list still get a name. */
+  const P2 = (name, short, flag, wiki, pos, note, country) => ({ name, short, flag, wiki, pos, note, country });
+  window.PC_PARTIES.push(
+    P2("Pakistan Tehreek-e-Insaf", "PTI", "🇵🇰", "Pakistan Tehreek-e-Insaf", [-10, 20, 45, 45, 45], "Imran Khan's populist party: anti-corruption, welfare, Islamic values and scepticism of US influence.", "Pakistan"),
+    P2("Pakistan Muslim League (N)", "PML-N", "🇵🇰", "Pakistan Muslim League (N)", [15, 30, 45, 30, 20], "The Sharif family's centre-right party: business, infrastructure and close ties with China and the Gulf.", "Pakistan"),
+    P2("Pakistan Peoples Party", "PPP", "🇵🇰", "Pakistan Peoples Party", [-30, 10, 10, 20, 10], "The Bhutto family's centre-left party.", "Pakistan"),
+    P2("Indonesian Democratic Party of Struggle", "PDI-P", "🇮🇩", "Indonesian Democratic Party of Struggle", [-20, 25, 15, 35, 10], "Megawati's secular-nationalist party built on Sukarno's Pancasila.", "Indonesia"),
+    P2("Gerindra", "GERINDRA", "🇮🇩", "Gerindra Party", [10, 45, 35, 55, 10], "President Prabowo Subianto's nationalist party.", "Indonesia"),
+    P2("Prosperous Justice Party", "PKS", "🇮🇩", "Prosperous Justice Party", [10, 25, 75, 35, 20], "Islamist party inspired by the Muslim Brotherhood.", "Indonesia"),
+    P2("People's Justice Party", "PKR", "🇲🇾", "People's Justice Party (Malaysia)", [0, 5, 20, 10, 10], "Anwar Ibrahim's multiracial reformist party.", "Malaysia"),
+    P2("Malaysian Islamic Party", "PAS", "🇲🇾", "Malaysian Islamic Party", [-5, 40, 90, 45, 30], "Islamist party seeking sharia-based government.", "Malaysia"),
+    P2("United Malays National Organisation", "UMNO", "🇲🇾", "United Malays National Organisation", [15, 35, 50, 45, 5], "Malay nationalist party that ruled Malaysia for six decades.", "Malaysia"),
+    P2("Awami League", "AL", "🇧🇩", "Awami League", [-15, 50, 0, 35, 25], "Sheikh Hasina's secular-nationalist party, ousted by mass protests in 2024.", "Bangladesh"),
+    P2("Bangladesh Nationalist Party", "BNP", "🇧🇩", "Bangladesh Nationalist Party", [10, 25, 45, 40, 0], "Khaleda Zia's centre-right nationalist party.", "Bangladesh"),
+    P2("Bangladesh Jamaat-e-Islami", "JI", "🇧🇩", "Bangladesh Jamaat-e-Islami", [0, 45, 90, 40, 15], "Islamist party, banned under Hasina and legal again since 2024.", "Bangladesh"),
+    P2("Nationalist Movement Party", "MHP", "🇹🇷", "Nationalist Movement Party", [10, 55, 60, 85, 20], "Turkish ultranationalists and the AKP's coalition partner.", "Turkey"),
+    P2("Justice and Development Party (Morocco)", "PJD", "🇲🇦", "Justice and Development Party (Morocco)", [5, 15, 70, 25, 0], "Moderate Islamist party that led the government from 2011 to 2021.", "Morocco"),
+    P2("National Rally of Independents", "RNI", "🇲🇦", "National Rally of Independents", [35, 25, 25, 20, -20], "Business-friendly liberal party of Prime Minister Aziz Akhannouch.", "Morocco"),
+    P2("Ennahda", "NAHDA", "🇹🇳", "Ennahda", [5, 10, 60, 20, 5], "Islamist-democratic party whose leaders were jailed under President Saied.", "Tunisia"),
+    P2("Nation's Future Party", "NFP", "🇪🇬", "Nation's Future Party", [15, 75, 35, 55, 10], "Pro-Sisi party that dominates Egypt's parliament.", "Egypt"),
+    P2("United Arab List", "RA'AM", "🇮🇱", "United Arab List", [-10, 5, 55, 5, 30], "Islamist Arab party that joined Israel's governing coalition in 2021.", "Israel"),
+    P2("Shas", "SHAS", "🇮🇱", "Shas", [-10, 30, 90, 50, -40], "Sephardi ultra-Orthodox religious party.", "Israel"),
+    P2("All Progressives Congress", "APC", "🇳🇬", "All Progressives Congress", [15, 30, 40, 35, 0], "Nigeria's ruling party under President Bola Tinubu.", "Nigeria"),
+    P2("Peoples Democratic Party", "PDP", "🇳🇬", "Peoples Democratic Party (Nigeria)", [10, 20, 35, 25, -5], "Nigeria's main opposition party, in power from 1999 to 2015.", "Nigeria"),
+    P2("Labour Party (Nigeria)", "LP", "🇳🇬", "Labour Party (Nigeria)", [-25, 0, 25, 25, 0], "Peter Obi's reformist, youth-backed movement.", "Nigeria"),
+    P2("United Democratic Alliance", "UDA", "🇰🇪", "United Democratic Alliance (Kenya)", [10, 25, 35, 20, 0], "President William Ruto's 'hustler nation' party.", "Kenya"),
+    P2("Orange Democratic Movement", "ODM", "🇰🇪", "Orange Democratic Movement", [-20, 5, 15, 15, 5], "Raila Odinga's centre-left party.", "Kenya"),
+    P2("Freedom Party of Austria", "FPÖ", "🇦🇹", "Freedom Party of Austria", [10, 40, 50, 80, 35], "Hard-right party that came first in the 2024 election.", "Austria"),
+    P2("Austrian People's Party", "ÖVP", "🇦🇹", "Austrian People's Party", [30, 20, 30, 15, -50], "Austria's Christian-democratic centre-right.", "Austria"),
+    P2("People's Party for Freedom and Democracy", "VVD", "🇳🇱", "People's Party for Freedom and Democracy", [45, 15, -5, 10, -65], "Dutch liberal-conservative party of business and fiscal discipline.", "Netherlands"),
+    P2("GroenLinks–PvdA", "GL-PvdA", "🇳🇱", "GroenLinks–PvdA", [-40, -10, -55, -45, -60], "Dutch alliance of Greens and Labour.", "Netherlands"),
+    P2("Vlaams Belang", "VB", "🇧🇪", "Vlaams Belang", [10, 40, 50, 85, 10], "Flemish nationalists seeking independence and deep migration cuts.", "Belgium"),
+    P2("Chega", "CHEGA", "🇵🇹", "Chega (political party)", [20, 40, 55, 70, -30], "Portugal's populist right, now one of its largest parties.", "Portugal"),
+    P2("Socialist Party (Portugal)", "PS", "🇵🇹", "Socialist Party (Portugal)", [-25, 0, -30, -40, -55], "Portugal's main centre-left party.", "Portugal"),
+    P2("New Democracy", "ND", "🇬🇷", "New Democracy (Greece)", [30, 20, 30, 25, -65], "Greece's governing centre-right party.", "Greece"),
+    P2("Syriza", "SYRIZA", "🇬🇷", "Syriza", [-50, -10, -45, -10, 10], "Left party that governed Greece during the debt crisis.", "Greece"),
+    P2("Sinn Féin", "SF", "🇮🇪", "Sinn Féin", [-45, 0, -40, 30, 10], "Left-wing Irish republicans seeking a united Ireland.", "Ireland"),
+    P2("Fine Gael", "FG", "🇮🇪", "Fine Gael", [25, 10, -20, -45, -45], "Ireland's liberal-conservative, pro-EU party.", "Ireland"),
+    P2("Fianna Fáil", "FF", "🇮🇪", "Fianna Fáil", [5, 10, -5, -25, -40], "Ireland's historic centrist party.", "Ireland"),
+    P2("Swiss People's Party", "SVP", "🇨🇭", "Swiss People's Party", [35, 25, 50, 80, 0], "Switzerland's largest party: sovereignty, neutrality and migration limits.", "Switzerland"),
+    P2("Social Democrats (Denmark)", "S", "🇩🇰", "Social Democrats (Denmark)", [-25, 25, -10, 40, -60], "Mette Frederiksen's centre-left party with a strict migration line.", "Denmark"),
+    P2("Labour Party (Norway)", "AP", "🇳🇴", "Labour Party (Norway)", [-30, 5, -30, -20, -60], "Norway's dominant social-democratic party.", "Norway"),
+    P2("Progress Party", "FRP", "🇳🇴", "Progress Party (Norway)", [50, 15, 25, 55, -45], "Norwegian right-populist, low-tax party.", "Norway"),
+    P2("Finns Party", "PS", "🇫🇮", "Finns Party", [5, 25, 40, 70, -45], "Finnish nationalist, Eurosceptic party.", "Finland"),
+    P2("ANO 2011", "ANO", "🇨🇿", "ANO 2011", [5, 30, 20, 45, 0], "Andrej Babiš's populist party, winner of the 2025 election.", "Czech Republic"),
+    P2("Direction – Social Democracy", "SMER", "🇸🇰", "Direction – Social Democracy", [-20, 40, 40, 55, 50], "Robert Fico's left-populist, nationalist and Russia-friendly party.", "Slovakia"),
+    P2("Alliance for the Union of Romanians", "AUR", "🇷🇴", "Alliance for the Union of Romanians", [0, 40, 70, 75, 10], "Romanian nationalist, Orthodox-conservative party.", "Romania"),
+    P2("Serbian Progressive Party", "SNS", "🇷🇸", "Serbian Progressive Party", [15, 55, 40, 50, 45], "Vučić's ruling party, balancing the EU, Russia and China.", "Serbia"),
+    P2("Georgian Dream", "GD", "🇬🇪", "Georgian Dream", [0, 55, 55, 50, 50], "Ruling party accused of shifting Georgia toward Russia.", "Georgia"),
+    P2("Democratic Progressive Party", "DPP", "🇹🇼", "Democratic Progressive Party", [-5, 0, -30, 45, -85], "Taiwan's pro-sovereignty party, close to the US.", "Taiwan"),
+    P2("Kuomintang", "KMT", "🇹🇼", "Kuomintang", [20, 15, 20, 10, -20], "Favours dialogue and closer ties with mainland China.", "Taiwan"),
+    P2("Constitutional Democratic Party of Japan", "CDP", "🇯🇵", "Constitutional Democratic Party of Japan", [-25, -5, -30, -10, -50], "Japan's main centre-left opposition.", "Japan"),
+    P2("Republican Party (Chile)", "PRCh", "🇨🇱", "Republican Party (Chile)", [50, 40, 60, 50, -40], "José Antonio Kast's conservative party.", "Chile"),
+    P2("Broad Front (Chile)", "FA", "🇨🇱", "Broad Front (Chile)", [-55, -20, -60, -20, 0], "Gabriel Boric's left-wing party.", "Chile"),
+    P2("Historic Pact for Colombia", "PH", "🇨🇴", "Historic Pact for Colombia", [-50, 10, -40, 20, 20], "Gustavo Petro's left-wing coalition.", "Colombia"),
+    P2("New Zealand Labour Party", "NZLP", "🇳🇿", "New Zealand Labour Party", [-25, 0, -40, -30, -55], "New Zealand's centre-left party.", "New Zealand"),
+    P2("New Zealand National Party", "NAT", "🇳🇿", "New Zealand National Party", [30, 15, 15, 15, -60], "New Zealand's centre-right party.", "New Zealand"),
+    P2("Australian Greens", "GRN", "🇦🇺", "Australian Greens", [-55, -20, -70, -45, -10], "Australia's environmentalist left party.", "Australia"),
+    P2("Bloc Québécois", "BQ", "🇨🇦", "Bloc Québécois", [-20, 10, -30, 50, -40], "Sovereigntist party for Quebec in the Canadian parliament.", "Canada")
+  );
+
+  /* Historical parties: no longer exist (or no longer in that form). noLogo = we deliberately don't show the emblem. */
+  const PP = (name, short, flag, wiki, pos, note, years, country, noLogo) => ({ name, short, flag, wiki, pos, note, years, country, noLogo, era: "past" });
+  window.PC_PAST_PARTIES = [
+    PP("Communist Party of the Soviet Union", "CPSU", "Flag_of_the_Soviet_Union.svg", "Communist Party of the Soviet Union", [-90, 90, 15, 35, 95], "Ruled the USSR as a one-party state for seven decades.", "1912–1991", "Soviet Union"),
+    PP("Socialist Unity Party of Germany", "SED", "Flag_of_East_Germany.svg", "Socialist Unity Party of Germany", [-85, 90, 5, 20, 95], "East Germany's ruling communist party.", "1946–1989", "East Germany"),
+    PP("Nazi Party", "NSDAP", null, "Nazi Party", [-5, 100, 80, 100, 60], "Hitler's party, responsible for the Holocaust and the Second World War in Europe.", "1920–1945", "Germany", true),
+    PP("National Fascist Party", "PNF", null, "National Fascist Party", [10, 95, 70, 95, 50], "Mussolini's party, which created the first fascist state.", "1921–1943", "Italy", true),
+    PP("Iraqi Ba'ath Party", "BA'ATH", "iq", "Iraqi Ba'ath Party", [-30, 95, -10, 70, 50], "Saddam Hussein's ruling party.", "1951–2003", "Iraq"),
+    PP("Christian Democracy", "DC", "it", "Christian Democracy (Italy)", [10, 15, 50, -20, -70], "Dominated post-war Italy as the anti-communist, pro-NATO party.", "1943–1994", "Italy"),
+    PP("Italian Communist Party", "PCI", "it", "Italian Communist Party", [-65, 10, -20, -10, 40], "Western Europe's largest communist party.", "1921–1991", "Italy"),
+    PP("Whig Party", "WHIG", "us", "Whig Party (United States)", [40, 20, 40, 30, 0], "Henry Clay's party of a national bank, tariffs and infrastructure.", "1833–1856", "United States"),
+    PP("Federalist Party", "FED", "us", "Federalist Party", [35, 35, 40, 10, 0], "Alexander Hamilton's party of strong central government and finance.", "1789–1835", "United States"),
+    PP("Progressive Party (1912)", "BULL MOOSE", "us", "Progressive Party (United States, 1912)", [-30, 20, -10, 20, 0], "Theodore Roosevelt's 'Bull Moose' reform party.", "1912–1920", "United States"),
+    PP("People's Party (Populists)", "POP", "us", "People's Party (United States)", [-50, 10, 35, 40, 0], "A farmers' revolt against banks and railroads.", "1892–1908", "United States"),
+    PP("Know Nothing (American Party)", "KN", "us", "Know Nothing", [5, 30, 60, 90, 0], "Nativist movement against Catholic immigrants.", "1854–1860", "United States"),
+    PP("Liberal Party (UK)", "LIB", "gb", "Liberal Party (UK)", [30, -20, -10, -20, 0], "Gladstone's and Lloyd George's party of free trade and reform.", "1859–1988", "United Kingdom"),
+    PP("Whigs", "WHIG", "gb", "Whigs (British political party)", [25, -10, 0, 10, 0], "Champions of Parliament over the Crown.", "1678–1859", "United Kingdom"),
+    PP("All-India Muslim League", "AIML", null, "All-India Muslim League", [0, 30, 50, 60, 0], "Led the movement that created Pakistan.", "1906–1947", "British India"),
+    PP("Masyumi Party", "MASYUMI", "id", "Masyumi Party", [10, 10, 70, 30, -20], "Indonesia's main Islamic party, banned by Sukarno.", "1945–1960", "Indonesia"),
+    PP("Democrat Party (Turkey)", "DP", "tr", "Democrat Party (Turkey, 1946–1961)", [30, 30, 40, 30, -60], "Adnan Menderes's party of liberal economics and NATO membership, overthrown in the 1960 coup.", "1946–1961", "Turkey"),
+    PP("Union of the Democratic Centre", "UCD", "es", "Union of the Democratic Centre (Spain)", [15, 10, 20, -10, -40], "Adolfo Suárez's party, which led Spain's transition to democracy.", "1977–1983", "Spain"),
+    PP("Mapai", "MAPAI", "il", "Mapai", [-45, 20, 0, 40, -30], "David Ben-Gurion's Labour Zionist party, which built Israel's institutions.", "1930–1968", "Israel"),
+  ];
+
+  /* More countries today. */
+  const C2 = (name, flag, pos, system) => ({ name, flag, pos, system });
+  window.PC_COUNTRIES_EXTRA = [
+    C2("Pakistan", "🇵🇰", [-5, 55, 70, 50, 40], "Federal parliamentary republic with strong military influence"),
+    C2("Indonesia", "🇮🇩", [5, 35, 45, 40, 5], "Presidential republic"),
+    C2("Malaysia", "🇲🇾", [15, 35, 55, 30, 5], "Federal constitutional monarchy"),
+    C2("Bangladesh", "🇧🇩", [0, 40, 45, 35, 10], "Parliamentary republic"),
+    C2("Iraq", "🇮🇶", [0, 45, 70, 40, 30], "Federal parliamentary republic"),
+    C2("Jordan", "🇯🇴", [10, 60, 65, 30, -50], "Constitutional monarchy"),
+    C2("Qatar", "🇶🇦", [25, 80, 80, 40, 0], "Absolute monarchy"),
+    C2("Morocco", "🇲🇦", [15, 55, 65, 40, -30], "Constitutional monarchy"),
+    C2("Algeria", "🇩🇿", [-25, 70, 55, 60, 50], "Presidential republic dominated by the military"),
+    C2("Kazakhstan", "🇰🇿", [10, 75, 20, 45, 40], "Presidential republic"),
+    C2("Azerbaijan", "🇦🇿", [5, 85, 20, 60, 20], "Presidential republic under one family's rule"),
+    C2("Ethiopia", "🇪🇹", [-10, 65, 50, 50, 30], "Federal parliamentary republic"),
+    C2("Kenya", "🇰🇪", [10, 25, 40, 20, -10], "Presidential republic"),
+    C2("Ghana", "🇬🇭", [10, 10, 45, 20, -10], "Presidential republic"),
+    C2("Austria", "🇦🇹", [10, 15, 15, 0, -30], "Federal parliamentary republic, militarily neutral"),
+    C2("Denmark", "🇩🇰", [-15, 5, -40, 0, -75], "Constitutional monarchy"),
+    C2("Finland", "🇫🇮", [-10, 5, -35, -10, -80], "Parliamentary republic, in NATO since 2023"),
+    C2("Ireland", "🇮🇪", [10, 0, -30, -40, -20], "Parliamentary republic, militarily neutral"),
+    C2("Portugal", "🇵🇹", [0, 5, -20, -30, -60], "Semi-presidential republic"),
+    C2("Greece", "🇬🇷", [10, 15, 30, 15, -50], "Parliamentary republic"),
+    C2("Serbia", "🇷🇸", [5, 50, 40, 50, 40], "Parliamentary republic balancing East and West"),
+    C2("Georgia", "🇬🇪", [5, 55, 55, 45, 35], "Parliamentary republic"),
+    C2("Chile", "🇨🇱", [35, 10, 0, 0, -30], "Presidential republic"),
+    C2("Colombia", "🇨🇴", [-20, 20, 15, 20, 0], "Presidential republic"),
+    C2("Philippines", "🇵🇭", [15, 40, 55, 30, -40], "Presidential republic"),
+    C2("Thailand", "🇹🇭", [20, 55, 50, 40, 0], "Constitutional monarchy with strong military influence"),
+  ];
+
+  Object.assign(window.PC_CONFLICTS, {
+    "p:Freedom Party of Austria": { islam: "Campaigns against 'political Islam' and for headscarf bans in schools and public service." },
+    "p:Vlaams Belang": { islam: "Campaigns against 'Islamisation', new mosques and headscarves in public jobs." },
+    "p:Swiss People's Party": { islam: "Led the 2009 referendum that banned new minarets." },
+    "q:Communist Party of the Soviet Union": { all: "Enforced state atheism: places of worship closed and clergy persecuted." },
+    "q:Socialist Unity Party of Germany": { all: "Enforced state atheism and discriminated against believers." },
+    "q:Nazi Party": { judaism: "Carried out the Holocaust, murdering six million Jews." },
+    "q:National Fascist Party": { judaism: "Passed the 1938 racial laws stripping Jews of their rights." },
+    "c:Pakistan": { none: "Blasphemy can carry the death penalty." },
+    "c:Qatar": { none: "Apostasy is a crime." },
+  });
+
+
+  /* More political figures, appended to the main list (world.js loads after figures.js). */
+  const F2 = (name, role, flag, era, pos, blurb) => ({ name, role, flag, era, pos, blurb });
+  if (window.PC_FIGURES) window.PC_FIGURES.push(
+    F2("Imran Khan", "Prime Minister of Pakistan 2018–2022", "🇵🇰", "present", [-10, 25, 50, 45, 45], "Cricket star turned populist, now jailed, who championed an Islamic welfare state and criticised US influence."),
+    F2("Muhammad Ali Jinnah", "Founder of Pakistan", "🇵🇰", "past", [10, 20, 15, 50, 0], "Lawyer who led the Muslim League to the creation of Pakistan in 1947."),
+    F2("Mahathir Mohamad", "Prime Minister of Malaysia 1981–2003, 2018–2020", "🇲🇾", "past", [10, 60, 45, 55, 35], "Architect of Malaysia's modernisation and a fierce critic of Western dominance."),
+    F2("Anwar Ibrahim", "Prime Minister of Malaysia", "🇲🇾", "present", [0, 10, 30, 10, 15], "Reformist prime minister who leads a multiracial coalition after years as a political prisoner."),
+    F2("Sukarno", "President of Indonesia 1945–1967", "🇮🇩", "past", [-45, 65, 0, 60, 40], "Independence leader, founder of the Pancasila state ideology and a Non-Aligned Movement pioneer."),
+    F2("Prabowo Subianto", "President of Indonesia", "🇮🇩", "present", [10, 55, 35, 55, 10], "Former general and nationalist president balancing the US and China."),
+    F2("Mohammed bin Salman", "Crown Prince and Prime Minister of Saudi Arabia", "🇸🇦", "present", [30, 95, 60, 60, 10], "Absolute ruler driving economic and social modernisation alongside harsh repression."),
+    F2("Abiy Ahmed", "Prime Minister of Ethiopia", "🇪🇹", "present", [5, 60, 30, 55, 15], "Nobel Peace laureate whose rule was later marked by the Tigray war."),
+    F2("Kwame Nkrumah", "First President of Ghana", "🇬🇭", "past", [-60, 60, -5, 30, 45], "Led Ghana to independence and championed pan-African socialism."),
+    F2("Julius Nyerere", "First President of Tanzania", "🇹🇿", "past", [-65, 45, 10, 20, 30], "'Ujamaa' African socialist and anti-colonial statesman."),
+    F2("Patrice Lumumba", "First Prime Minister of the Congo", "🇨🇩", "past", [-45, 10, -10, 40, 40], "Anti-colonial leader overthrown and murdered within months of independence."),
+    F2("Jawaharlal Nehru", "First Prime Minister of India", "🇮🇳", "past", [-45, 15, -40, 10, 10], "Secular democrat, planner of India's mixed economy and a founder of non-alignment."),
+    F2("Indira Gandhi", "Prime Minister of India 1966–77, 1980–84", "🇮🇳", "past", [-45, 65, -10, 40, 35], "Powerful prime minister who nationalised banks and suspended democracy during the Emergency."),
+    F2("Ho Chi Minh", "President of North Vietnam", "🇻🇳", "past", [-85, 85, 5, 60, 80], "Communist revolutionary who led Vietnam's independence struggle."),
+    F2("Simón Bolívar", "Liberator of South America", "🇻🇪", "past", [10, 50, 10, 30, 0], "Led the independence wars against Spain across northern South America."),
+    F2("Andrés Manuel López Obrador", "President of Mexico 2018–2024", "🇲🇽", "past", [-40, 30, 15, 35, 10], "Left-populist founder of Morena and its 'Fourth Transformation'."),
+    F2("Claudia Sheinbaum", "President of Mexico", "🇲🇽", "present", [-35, 15, -25, 25, 0], "Climate scientist and Mexico's first woman president, AMLO's successor."),
+    F2("Mark Carney", "Prime Minister of Canada", "🇨🇦", "present", [15, 10, -30, -40, -75], "Former central banker leading Canada's Liberals."),
+    F2("Friedrich Merz", "Chancellor of Germany", "🇩🇪", "present", [40, 25, 30, 0, -75], "CDU leader who moved his party right on migration while staying firmly pro-NATO."),
+    F2("Ursula von der Leyen", "President of the European Commission", "🇪🇺", "present", [15, 20, -10, -85, -85], "Leads the EU's executive; champion of the Green Deal and support for Ukraine."),
+    F2("Geert Wilders", "Leader of the Dutch Party for Freedom", "🇳🇱", "present", [5, 40, 35, 90, 0], "Anti-Islam nationalist whose party came first in the 2023 Dutch election."),
+    F2("Mette Frederiksen", "Prime Minister of Denmark", "🇩🇰", "present", [-25, 30, -10, 40, -70], "Social democrat known for a hard line on migration and strong support for Ukraine."),
+    F2("Lech Wałęsa", "Leader of Solidarity, President of Poland 1990–95", "🇵🇱", "past", [10, 10, 55, 30, -70], "Shipyard electrician whose trade union helped bring down communism."),
+    F2("Václav Havel", "President of Czechoslovakia and the Czech Republic", "🇨🇿", "past", [10, -40, -20, -30, -70], "Dissident playwright who led the Velvet Revolution."),
+    F2("Shinzo Abe", "Prime Minister of Japan 2006–07, 2012–20", "🇯🇵", "past", [25, 35, 50, 50, -80], "Nationalist conservative behind 'Abenomics' and a stronger military."),
+    F2("Malcolm X", "Civil rights leader", "🇺🇸", "past", [-35, -20, 45, 40, 30], "Muslim minister and Black nationalist who became a global human-rights voice."),
+    F2("Ayatollah Ali al-Sistani", "Grand Ayatollah in Najaf, Iraq", "🇮🇶", "present", [-5, 10, 85, 30, 0], "Iraq's most influential Shia cleric, who rejects direct clerical rule."),
+    F2("Kemal Kılıçdaroğlu", "CHP leader 2010–2023", "🇹🇷", "past", [-15, 0, -20, 25, -30], "Led Turkey's secular opposition against Erdoğan."),
+    F2("Ekrem İmamoğlu", "Mayor of Istanbul", "🇹🇷", "present", [-10, -5, -15, 15, -35], "Popular opposition mayor jailed in 2025, seen as Erdoğan's main rival.")
+  );
+
   // Portrait lookups use the English Wikipedia article; only names that don't resolve directly need an entry.
-  window.PC_WIKI = { "Lula da Silva": "Luiz Inácio Lula da Silva", "Mahatma Gandhi": "Mahatma Gandhi", "Kim Jong Un": "Kim Jong Un" };
+  window.PC_WIKI = { "Ayatollah Ali al-Sistani": "Ali al-Sistani", "Lula da Silva": "Luiz Inácio Lula da Silva", "Mahatma Gandhi": "Mahatma Gandhi", "Kim Jong Un": "Kim Jong Un" };
 })();

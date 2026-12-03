@@ -1,11 +1,14 @@
 /* Policompass app: vanilla JS, hash router. Built by M3. */
 (() => {
   const Q = window.PC_QUESTIONS, IDEO = window.PC_IDEOLOGIES, FAM = window.PC_FAMILIES;
-  const FIG = window.PC_FIGURES, CTRY = window.PC_COUNTRIES, STANCES = window.PC_STANCES;
-  const PARTY = window.PC_PARTIES || [], HIST = window.PC_HISTORY || [], WIKI = window.PC_WIKI || {};
+  const FIG = window.PC_FIGURES, CTRY = [...window.PC_COUNTRIES, ...(window.PC_COUNTRIES_EXTRA || [])], STANCES = window.PC_STANCES;
+  const PARTY = window.PC_PARTIES || [], PAST = window.PC_PAST_PARTIES || [], HIST = window.PC_HISTORY || [], WIKI = window.PC_WIKI || {};
   const SIMPLE = window.PC_SIMPLE || [], GLOSS = window.PC_GLOSSARY || {};
   const TOPICS = window.PC_TOPICS || [], RELIGIONS = window.PC_RELIGIONS || [], CONFLICTS = window.PC_CONFLICTS || {};
-  const ROUND = 50, ROUNDS = 3, TEST_LEN = ROUND * ROUNDS;
+  // Test modes: the full test is 3 rounds of 50; the quick test is one round of 30.
+  const MODES = { full: { round: 50, rounds: 3 }, quick: { round: 30, rounds: 1 } };
+  let ROUND = 50, ROUNDS = 3, TEST_LEN = 150;
+  const setMode = (m) => { const M = MODES[m] || MODES.full; ROUND = M.round; ROUNDS = M.rounds; TEST_LEN = M.round * M.rounds; };
   const AXES = [
     { k: "e", name: "Economy", neg: "Collective", pos: "Market", cn: "#E5484D", cp: "#3E63DD", q: "Who should own and direct economic life: the community or the market?" },
     { k: "a", name: "Authority", neg: "Liberty", pos: "Authority", cn: "#30A46C", cp: "#8E4EC6", q: "How much power should the state hold over speech, policing, surveillance and emergencies?" },
@@ -89,31 +92,31 @@
   const countryOf = (flag) => COUNTRY_BY_FLAG[flag] || (iso(flag) === "gb-sct" ? "Scotland" : "");
   const ENT = {
     f: FIG.map((x, i) => ({ ...x, kind: "fig", tok: "f." + i, sub: x.role })),
-    p: PARTY.map((x, i) => ({ ...x, kind: "party", tok: "p." + i, sub: countryOf(x.flag), role: countryOf(x.flag) })),
+    p: PARTY.map((x, i) => { const c = x.country || countryOf(x.flag); return { ...x, kind: "party", tok: "p." + i, sub: c, role: c }; }),
+    q: PAST.map((x, i) => ({ ...x, kind: "party", tok: "q." + i, sub: `${x.country} · ${x.years}`, role: x.country })),
     c: CTRY.map((x, i) => ({ ...x, kind: "ctry", tok: "c." + i, sub: x.system })),
     h: HIST.map((x, i) => ({ ...x, kind: "hist", tok: "h." + i, sub: `${x.years} · ${x.system}` })),
     i: IDEO.map((x) => ({ ...x, kind: "ideo", tok: "i." + x.id, sub: x.tagline })),
   };
-  const KIND_KEY = { fig: "f", party: "p", ctry: "c", hist: "h" };
-  Object.values(ENT).flat().forEach((x) => { const c = CONFLICTS[`${KIND_KEY[x.kind]}:${x.name}`]; if (c) x.conf = c; });
+  Object.values(ENT).flat().forEach((x) => { const c = CONFLICTS[`${x.tok.split(".")[0]}:${x.name}`]; if (c) x.conf = c; });
   const KIND_NAME = { fig: "Figure", party: "Party", ctry: "Country", hist: "Historical state", ideo: "Ideology", you: "You", friend: "Friend" };
 
   /* Question order. The bank is bigger than one test: each test draws 50 questions per round from that round's pool
      (keeping the economy / ethics / world balance), always includes the conflict questions, and shuffles the order.
      seed 0 = the original fixed order, kept for tests that were already in progress. */
-  const tierOf = (i) => (Q[i].r !== undefined ? Q[i].r : Math.floor(i / ROUND));
-  const QUOTA = [...Array(ROUNDS)].map((_, r) => { const c = { econ: 0, ethics: 0, world: 0 }; Q.forEach((q, i) => { if (i < TEST_LEN && Math.floor(i / ROUND) === r) c[q.s]++; }); return c; });
+  const tierOf = (i) => (Q[i].r !== undefined ? Q[i].r : Math.floor(i / 50));
+  const QUOTA = [0, 1, 2].map((r) => { const c = { econ: 0, ethics: 0, world: 0 }; Q.forEach((q, i) => { if (i < 150 && Math.floor(i / 50) === r) c[q.s]++; }); return c; });
   const rng = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const shuffle = (arr, rand) => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
-  function buildOrder(seed) {
-    const order = [], rand = seed ? rng(seed) : null;
-    for (let r = 0; r < ROUNDS; r++) {
+  function buildOrder(seed, mode) {
+    const quick = mode === "quick", order = [], rand = seed ? rng(seed) : quick ? rng(1) : null;
+    for (let r = 0; r < (quick ? 1 : 3); r++) {
       const by = { econ: [], ethics: [], world: [] };
-      if (!rand) Q.forEach((q, i) => { if (i < TEST_LEN && Math.floor(i / ROUND) === r) by[q.s].push(i); });
+      if (!rand) Q.forEach((q, i) => { if (i < 150 && Math.floor(i / 50) === r) by[q.s].push(i); });
       else for (const sec of Object.keys(by)) {
         const pool = Q.map((q, i) => i).filter((i) => tierOf(i) === r && Q[i].s === sec);
         const pinned = pool.filter((i) => Q[i].type === "side"), rest = shuffle(pool.filter((i) => Q[i].type !== "side"), rand);
-        by[sec] = shuffle([...pinned, ...rest.slice(0, QUOTA[r][sec] - pinned.length)], rand);
+        by[sec] = shuffle([...pinned, ...rest.slice(0, (quick ? 10 : QUOTA[r][sec]) - pinned.length)], rand);
       }
       const keys = rand ? shuffle(["econ", "ethics", "world"], rand) : ["econ", "ethics", "world"]; let k = 0;
       while (keys.some((x) => by[x].length)) { const x = keys[k++ % 3]; if (by[x].length) order.push(by[x].shift()); }
@@ -127,10 +130,12 @@
   if (S && Array.isArray(S.ans) && S.ans.length < Q.length && S.ans.length === TEST_LEN) { S.ans = [...S.ans, ...Array(Q.length - S.ans.length).fill(null)]; S.seed = S.seed || 0; }
   if (!S || !Array.isArray(S.ans) || S.ans.length !== Q.length) S = { ans: Array(Q.length).fill(null), pos: 0, done: 0, seed: newSeed() };
   if (S.seed === undefined) S.seed = S.pos ? 0 : newSeed();
-  let ORDER = buildOrder(S.seed);
+  if (!S.mode) S.mode = "full";
+  setMode(S.mode);
+  let ORDER = buildOrder(S.seed, S.mode);
   const save = () => store.set("pc_state", S);
   const answeredCount = () => S.ans.filter((v) => v !== null).length;
-  const resetAll = () => { S = { ans: Array(Q.length).fill(null), pos: 0, done: 0, seed: newSeed() }; ORDER = buildOrder(S.seed); save(); };
+  const resetAll = (mode = S.mode) => { S = { ans: Array(Q.length).fill(null), pos: 0, done: 0, seed: newSeed(), mode }; setMode(mode); ORDER = buildOrder(S.seed, mode); save(); };
 
   /* ───── Scoring ───── */
   function compute(ans) {
@@ -244,12 +249,12 @@
     if (o.kind === "ctry" || o.kind === "hist") { const s = flagSrc(o.flag); return `<span class="av flagav ${size}" style="--c:${c}"><b>${esc(initials(o.name))}</b>${s ? `<img src="${s}" alt="" loading="lazy" ${IMGOK}>` : ""}</span>`; }
     if (o.kind === "ideo") return `<span class="av ideo ${size}" style="--c:${c}"><b>${esc(initials(o.name))}</b></span>`;
     const title = o.kind === "party" ? o.wiki : WIKI[o.name] || o.name;
-    return `<span class="av ${o.kind} ${size}" style="--c:${c}"><b>${esc(o.kind === "party" ? o.short : initials(o.name))}</b><img data-wiki="${esc(title)}" alt="" ${IMGOK}>${o.flag ? flagImg(o.flag, "badge") : ""}</span>`;
+    return `<span class="av ${o.kind} ${size}" style="--c:${c}"><b>${esc(o.kind === "party" ? o.short : initials(o.name))}</b>${o.noLogo ? "" : `<img data-wiki="${esc(title)}" alt="" ${IMGOK}>`}${o.flag ? flagImg(o.flag, "badge") : ""}</span>`;
   }
   const eraTag = (o) => (o.era ? `<span class="era ${o.era}">${o.era === "past" ? "Historical" : "Current"}</span>` : "");
   function matchRow(r, link = true) {
     const o = r.x;
-    const inner = `${avatar(o)}<div class="mt"><div class="nm">${esc(o.name)} ${o.kind === "fig" ? eraTag(o) : ""}</div><div class="rl">${esc(o.sub || "")}</div>${confTag(r.conf)}</div><div class="pct"><b>${r.pct}%</b><span class="meter"><i style="width:${r.pct}%"></i></span></div>`;
+    const inner = `${avatar(o)}<div class="mt"><div class="nm">${esc(o.name)} ${o.kind === "fig" || o.tok.startsWith("q.") ? eraTag(o) : ""}</div><div class="rl">${esc(o.sub || "")}</div>${confTag(r.conf)}</div><div class="pct"><b>${r.pct}%</b><span class="meter"><i style="width:${r.pct}%"></i></span></div>`;
     return link ? `<a class="match" href="#/compare/me/${o.tok}" title="Compare with ${esc(o.name)}">${inner}</a>` : `<div class="match">${inner}</div>`;
   }
   function personCard(r) {
@@ -448,12 +453,12 @@
     app.innerHTML = `<div class="page"><div class="wrap">
       <section class="hero">
         <div class="hero-copy">
-          <span class="eyebrow">Five axes · 150 questions · ${FIG.length + PARTY.length + CTRY.length + HIST.length} matches</span>
+          <span class="eyebrow">Five axes · 150 questions · ${FIG.length + PARTY.length + PAST.length + CTRY.length + HIST.length} matches</span>
           <h1>Find where you <em>really</em> stand.</h1>
           <p class="lead">The old political compass has two lines. Policompass measures five: economy, authority, ethics, sovereignty and geopolitics. Then it shows you the leaders, parties and countries, past and present, that think like you.</p>
           <div class="row">
-            <a class="btn primary" href="#/test">${n ? (S.pos >= TEST_LEN ? "See your results" : `Resume test · ${S.pos}/${TEST_LEN}`) : "Start the test"}</a>
-            <a class="btn" href="#/compare">Compare with someone</a>
+            <a class="btn primary" href="#/test">${n ? (S.pos >= TEST_LEN ? "See your results" : `Resume ${S.mode === "quick" ? "quick test" : "test"} · ${S.pos}/${TEST_LEN}`) : "Start the full test"}</a>
+            <a class="btn" href="#/quick">Quick test · 30 questions</a>
           </div>
           <p class="small muted">Free · no sign-up · answers stay on your device</p>
           <form class="friend home-code" id="hcode"><input class="search" name="code" placeholder="Got a friend's code? e.g. K7Q-4ZP2" aria-label="Friend's code" autocapitalize="characters"/><button class="btn sm">See their result</button></form>
@@ -465,7 +470,7 @@
       </section>
 
       <section class="strip">
-        <div><b>5</b><span>independent axes</span></div><div><b>${Q.length}</b><span>questions in the bank</span></div><div><b>${FIG.length}</b><span>political figures</span></div><div><b>${PARTY.length}</b><span>parties worldwide</span></div><div><b>${CTRY.length + HIST.length}</b><span>countries, past & present</span></div>
+        <div><b>5</b><span>independent axes</span></div><div><b>${Q.length}</b><span>questions in the bank</span></div><div><b>${FIG.length}</b><span>political figures</span></div><div><b>${PARTY.length + PAST.length}</b><span>parties, current & past</span></div><div><b>${CTRY.length + HIST.length}</b><span>countries, past & present</span></div>
       </section>
 
       <section class="block">
@@ -474,7 +479,7 @@
           ${[
             ["Five-axis profile", "Scores on all five dimensions with confidence bands that tighten every 50 questions."],
             ["Figures with portraits", `Your closest matches among ${FIG.length} leaders and thinkers, from Marx and Thatcher to Charlie Kirk and Xi Jinping.`],
-            ["Parties around the world", `See which of ${PARTY.length} parties in ${new Set(PARTY.map((p) => p.flag)).size} countries you would vote for.`],
+            ["Parties around the world", `See which of ${PARTY.length} parties in ${new Set(PARTY.map((p) => p.flag)).size} countries you would vote for, plus ${PAST.length} historical parties.`],
             ["Past & present countries", "Compatibility with today's governments and with historical states from the Roman Republic to the Soviet Union."],
             ["Your ideal government", "We turn your answers into a system of government: economy, rights, borders and foreign policy."],
             ["Compare & analyse", "Put yourself side by side with a friend, a leader or a country and get a point-by-point analysis."],
@@ -513,12 +518,12 @@
     const cur = S.ans[qi], live = compute(S.ans);
     app.innerHTML = `<div class="page test">
       <div class="prog">${[...Array(ROUNDS)].map((_, r) => `<div class="seg"><i style="width:${clamp((S.pos - r * ROUND) / ROUND, 0, 1) * 100}%"></i></div>`).join("")}</div>
-      <div class="prog-meta"><span>Round ${round + 1} of ${ROUNDS} · ${["Foundations", "Depth", "Hard trade-offs"][round] || ""}</span><span>${S.pos + 1} / ${TEST_LEN}</span></div>
+      <div class="prog-meta"><span>${S.mode === "quick" ? "Quick test · 30 questions" : `Round ${round + 1} of ${ROUNDS} · ${["Foundations", "Depth", "Hard trade-offs"][round] || ""}`}</span><span>${S.pos + 1} / ${TEST_LEN}</span></div>
       <div class="qcard swap">
         <span class="chip"><i style="background:${sec.color}"></i>${sec.name}${side ? " · Geopolitics" : ""}</span>
         <h2>${withTerms(q.t)}</h2>
         <div class="gloss" id="gloss" hidden></div>
-        <div class="qfoot"><div class="qn">Checkpoint in ${ROUND - (S.pos % ROUND)} question${ROUND - (S.pos % ROUND) === 1 ? "" : "s"}</div><button type="button" class="btn sm ghost" id="rephrase">Explain simply</button></div>
+        <div class="qfoot"><div class="qn">${S.mode === "quick" ? "Results" : "Checkpoint"} in ${ROUND - (S.pos % ROUND)} question${ROUND - (S.pos % ROUND) === 1 ? "" : "s"}</div><button type="button" class="btn sm ghost" id="rephrase">Explain simply</button></div>
         <div class="qhelp" id="qhelp" hidden></div>
       </div>
       <div class="answers ${side ? "side" : ""}" ${st ? `style="--sa:${st.colA};--sb:${st.colB}"` : ""}>
@@ -596,33 +601,40 @@
     const P = stretch(R.vec);
     const done = mode === "shared" ? R.done : ckpt || Math.ceil(answeredCount() / ROUND);
     const near = mode === "shared" ? nearestTo : nearestMe, ex = mode === "shared" ? null : getEx();
-    const ideos = nearestTo(ENT.i, P, 3), figs = near(ENT.f, P, 8), parties = near(ENT.p, P, 6);
+    const ideos = nearestTo(ENT.i, P, 3), figs = near(ENT.f, P, 8), parties = near(ENT.p, P, 6), oldParties = near(ENT.q, P, 6);
     const ctry = near(ENT.c, P, 6), hist = near(ENT.h, P, 6);
     const top = ideos[0].x, fam = FAM.find((f) => f.id === top.fam);
     const showStances = R.stances.filter((s) => s.val !== null);
-    const label = ckpt ? `Checkpoint ${ckpt} of ${ROUNDS} · ${ckpt * ROUND} questions` : mode === "shared" ? "Shared result" : `Full results · ${answeredCount()} questions`;
+    const label = ckpt ? `Checkpoint ${ckpt} of ${ROUNDS} · ${ckpt * ROUND} questions` : mode === "shared" ? "Shared result" : S.mode === "quick" ? `Quick test results · ${answeredCount()} questions` : `Full results · ${answeredCount()} questions`;
     const code = mode === "shared" ? (codeFromText(arg) || arg) : encode(R, done);
     const shareUrl = `${location.origin}${location.pathname}#/r/${code}`;
     const sentence = AXES.map((a) => { const v = R.scores[a.k]; return Math.abs(v) < 10 ? null : `${Math.abs(v) > 45 ? "strongly " : ""}${(v < 0 ? a.neg : a.pos).toLowerCase()}`; }).filter(Boolean);
     const planeItems = [...figs.map((r) => ({ ...r.x, label: lastName(r.x.name) })), ...parties.slice(0, 3).map((r) => ({ ...r.x, label: r.x.short })), { ...top, label: top.name }];
     const me = { name: mode === "shared" ? "Your friend" : "You", pos: P };
     const quick = [figs[0].x, parties[0].x, ctry[0].x, hist[0].x];
+    if (mode !== "shared") {
+      const H = store.get("pc_history", []), entry = { t: Date.now(), code, name: top.name, vec: R.vec, n: answeredCount(), mode: S.mode, seed: S.seed };
+      if (H.length && H[H.length - 1].seed === S.seed) H[H.length - 1] = entry; else H.push(entry);
+      store.set("pc_history", H.slice(-40));
+    }
     app.innerHTML = `<div class="page"><div class="wrap">
       <section class="res-hero">
         <div>
           <span class="eyebrow">${label}</span>
           <h1>${esc(top.name)}</h1>
           <p class="lead"><b>${esc(top.tagline)}</b> ${sentence.length ? `${mode === "shared" ? "This profile" : "Your profile"} reads as ${sentence.slice(0, -1).join(", ")}${sentence.length > 1 ? " and " : ""}${sentence.slice(-1)}.` : "This profile sits close to the centre on every axis."}</p>
-          <div class="precision">${ring(R.precision)}<div><b>${PREC_LABEL(R.precision)}</b><span class="muted">Precision ${R.precision}/100 · ${ckpt && ckpt < ROUNDS ? "another round will sharpen this" : done >= ROUNDS ? "maximum depth reached" : "keep going for more accuracy"}</span></div></div>
+          <div class="precision">${ring(R.precision)}<div><b>${PREC_LABEL(R.precision)}</b><span class="muted">Precision ${R.precision}/100 · ${mode !== "shared" && S.mode === "quick" ? "the full test is far more precise" : ckpt && ckpt < ROUNDS ? "another round will sharpen this" : done >= ROUNDS ? "maximum depth reached" : "keep going for more accuracy"}</span></div></div>
           <div class="row">
             <button class="btn primary sm" id="share">Copy share link</button>
             ${code.length === CODE_N ? `<button class="code-pill" id="copycode" title="Copy code">${mode === "shared" ? "Code" : "Your code"} <b>${fmtCode(code)}</b></button>` : ""}
-            ${mode === "shared" ? `<a class="btn sm" href="#/compare/me/r.${esc(arg)}">Compare with me</a><a class="btn sm" href="#/test">Take it yourself</a>` : `<a class="btn sm" href="#/compare">Compare</a><button class="btn sm ghost" id="retake">Retake</button>`}
+            <button class="btn sm" id="card">Save as image</button>
+            ${mode === "shared" ? `<a class="btn sm" href="#/compare/me/r.${esc(arg)}">Compare with me</a><a class="btn sm" href="#/test">Take it yourself</a>` : `<a class="btn sm" href="#/history">My history</a><button class="btn sm ghost" id="retake">Retake</button>`}
           </div>
         </div>
         <div class="fp-wrap">${fingerprint(R.vec, top.color, top.pos)}<p class="cap">Solid: ${mode === "shared" ? "this result" : "you"} · dashed: ${esc(top.name)}</p></div>
       </section>
 
+      ${mode !== "shared" && S.mode === "quick" && !ckpt ? `<div class="ckpt"><div><h3>That was the quick version</h3><p class="muted">30 questions give a rough read. The full test asks 150 across three rounds and pins you down far more precisely.</p></div><div class="row"><a class="btn primary" href="#/full">Take the full test</a></div></div>` : ""}
       ${ckpt && ckpt < ROUNDS ? `<div class="ckpt"><div><h3>Round ${ckpt} complete</h3><p class="muted">Round ${ckpt + 1} (${["", "Depth", "Hard trade-offs"][ckpt]}) asks ${ROUND} tougher questions and tightens your confidence bands.</p></div><div class="row"><a class="btn primary" href="#/test">Continue to Q${ckpt * ROUND + 1}</a><a class="btn sm ghost" href="${getEx() ? "#/results" : "#/extras/results"}">Stop here</a></div></div>` : ""}
 
       <section class="card sec"><div class="sec-head"><h3>Your five axes</h3><span class="chip">Shaded band = confidence</span></div>
@@ -633,8 +645,9 @@
         <p class="muted small">${esc(figs[0].x.name)}: ${esc(figs[0].x.blurb)}</p></section>
 
       <div class="grid g2">
-        <section class="card sec"><div class="sec-head"><div><span class="eyebrow">Parties</span><h3>Parties you'd vote for</h3></div><a class="btn sm" href="#/parties">All parties</a></div>
-          <div>${parties.map((r) => matchRow(r)).join("")}</div></section>
+        <section class="card sec"><div class="sec-head"><div><span class="eyebrow">Parties</span><h3>Parties you'd vote for</h3></div>
+          <div class="tabs" id="ptab"><button class="on" data-t="now">Today</button><button data-t="past">History</button></div></div>
+          <div id="plist-now">${parties.map((r) => matchRow(r)).join("")}</div><div id="plist-past" hidden>${oldParties.map((r) => matchRow(r)).join("")}</div></section>
         <section class="card sec"><div class="sec-head"><div><span class="eyebrow">Countries</span><h3>Compatible countries</h3></div>
           <div class="tabs" id="ctab"><button class="on" data-t="now">Today</button><button data-t="past">History</button></div></div>
           <div id="clist-now">${ctry.map((r) => matchRow(r)).join("")}</div><div id="clist-past" hidden>${hist.map((r) => matchRow(r)).join("")}</div></section>
@@ -666,7 +679,9 @@
     </div></div>`;
     const drawRP = () => { $("#rp-host").innerHTML = plane("rp", { xa: +$("#rx").value, ya: +$("#ry").value, you: P, items: planeItems }); bindPlane("rp", planeItems); };
     $("#rx").onchange = $("#ry").onchange = drawRP; drawRP();
-    $("#ctab").onclick = (e) => { const t = e.target.dataset.t; if (!t) return; $("#ctab").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === e.target)); $("#clist-now").hidden = t !== "now"; $("#clist-past").hidden = t !== "past"; };
+    const tabs = (id, a, b) => ($(id).onclick = (e) => { const t = e.target.dataset.t; if (!t) return; $(id).querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === e.target)); $(a).hidden = t !== "now"; $(b).hidden = t !== "past"; });
+    tabs("#ctab", "#clist-now", "#clist-past"); tabs("#ptab", "#plist-now", "#plist-past");
+    $("#card").onclick = () => (window.PC_SHARE ? window.PC_SHARE({ name: top.name, tagline: top.tagline, color: top.color, vec: R.vec, code: code.length === CODE_N ? fmtCode(code) : "", figs: figs.slice(0, 3).map((r) => [r.x.name, r.pct]), parties: parties.slice(0, 3).map((r) => [`${r.x.name} (${r.x.sub})`, r.pct]), country: ctry[0] ? [ctry[0].x.name, ctry[0].pct] : null, shared: mode === "shared" }) : toast("Image export is loading, try again"));
     if ($("#copycode")) $("#copycode").onclick = () => navigator.clipboard?.writeText(fmtCode(code)).then(() => toast("Code copied"), () => prompt("Your code:", fmtCode(code)));
     $("#share").onclick = () => { navigator.clipboard?.writeText(shareUrl).then(() => toast("Share link copied"), () => prompt("Copy this link:", shareUrl)); };
     if ($("#retake")) $("#retake").onclick = () => { if (confirm("Clear all answers and start again?")) { resetAll(); location.hash = "#/test"; } };
@@ -683,7 +698,8 @@
     const grp = (label, list, nm = (x) => x.name) => `<optgroup label="${label}">${list.map((x) => opt(x.tok, nm(x))).join("")}</optgroup>`;
     h += grp("Political figures", [...ENT.f].sort((a, b) => a.name.localeCompare(b.name)));
     h += grp("Parties", [...ENT.p].sort((a, b) => a.sub.localeCompare(b.sub)), (x) => `${x.name} (${x.sub})`);
-    h += grp("Countries today", ENT.c);
+    h += grp("Historical parties", ENT.q, (x) => `${x.name} (${x.sub})`);
+    h += grp("Countries today", [...ENT.c].sort((a, b) => a.name.localeCompare(b.name)));
     h += grp("Historical states", ENT.h, (x) => `${x.name} (${x.years})`);
     h += grp("Ideologies", ENT.i);
     return h;
@@ -694,7 +710,7 @@
     const nav = (a, b) => { location.hash = `#/compare/${a || "-"}/${b || "-"}`; };
     let out = "";
     if (A && B) {
-      const X = analysis(A, B), ca = A.kind === "you" || A.kind === "friend" ? "#3E63DD" : posColor(A.pos), cb = "#E5484D";
+      const X = analysis(A, B), ca = A.kind === "you" || A.kind === "friend" ? "#C9A227" : posColor(A.pos), cb = "#E5484D";
       out = `<section class="cmp-head card">
           <div class="cmp-side">${avatar(A, "lg")}<b>${esc(A.name)}</b><span class="muted small">${esc(KIND_NAME[A.kind] || "")}</span></div>
           <div class="cmp-score"><div class="big">${X.agree}%</div><div class="eyebrow">agreement</div><h3>${X.verdict[0]}</h3><p class="muted small">${X.verdict[1]}</p></div>
@@ -712,7 +728,7 @@
         <div class="grid g2"><section class="card sec"><p class="eyebrow">${esc(A.name)}</p>${govBlock(A.pos, true)}</section><section class="card sec"><p class="eyebrow">${esc(B.name)}</p>${govBlock(B.pos, true)}</section></div>`;
     } else if (!store.get("pc_last", null) && !A) {
       out = `<div class="card empty"><h3>Take the test to compare yourself</h3><p class="muted">Or pick any two figures, parties or countries above to compare them with each other.</p><a class="btn primary" href="#/test">Start the test</a></div>`;
-    } else out = `<div class="card empty"><h3>Pick someone to compare with</h3><p class="muted">Choose from ${FIG.length} figures, ${PARTY.length} parties, ${CTRY.length + HIST.length} countries and ${IDEO.length} ideologies, or enter a friend's code.</p></div>`;
+    } else out = `<div class="card empty"><h3>Pick someone to compare with</h3><p class="muted">Choose from ${FIG.length} figures, ${PARTY.length + PAST.length} parties, ${CTRY.length + HIST.length} countries and ${IDEO.length} ideologies, or enter a friend's code.</p></div>`;
     app.innerHTML = `<div class="page"><div class="wrap">
       <section class="detail-hero"><span class="eyebrow">Compare</span><h1>Side by side</h1><p class="lead">Compare yourself with a friend, a leader, a party or a country, or compare any two of them with each other.</p></section>
       <div class="pickers card"><label>First<select id="pa">${pickerOptions(ta)}</select></label><button class="btn sm ghost" id="swap" title="Swap">⇄</button><label>Second<select id="pb">${pickerOptions(tb)}</select></label>
@@ -726,20 +742,23 @@
 
   function viewParties() {
     const you = store.get("pc_last", null), P = you ? stretch(you) : null;
-    const countries = [...new Set(ENT.p.map((p) => p.sub))].sort();
+    const countries = [...new Set([...ENT.p.map((p) => p.sub), ...ENT.q.map((p) => p.country)])].sort();
+    let era = "p";
     app.innerHTML = `<div class="page"><div class="wrap">
-      <section class="detail-hero"><span class="eyebrow">Parties</span><h1>Parties of the world</h1><p class="lead">${PARTY.length} parties from ${countries.length} countries, mapped on all five axes.${P ? " Sorted by how closely they match your latest result." : " Take the test to see how closely each matches you."}</p></section>
-      <div class="toolbar"><input class="search" id="ps" placeholder="Search parties…"/><select id="pc"><option value="">All countries</option>${countries.map((c) => `<option>${esc(c)}</option>`).join("")}</select></div>
+      <section class="detail-hero"><span class="eyebrow">Parties</span><h1>Parties of the world</h1><p class="lead">${PARTY.length} current and ${PAST.length} historical parties from ${countries.length} countries, mapped on all five axes.${P ? " Sorted by how closely they match your latest result." : " Take the test to see how closely each matches you."}</p></section>
+      <div class="toolbar"><div class="tabs" id="pera" style="margin:0"><button class="on" data-e="p">Current (${PARTY.length})</button><button data-e="q">Historical (${PAST.length})</button></div><input class="search" id="ps" placeholder="Search parties…"/><select id="pc"><option value="">All countries</option>${countries.map((c) => `<option>${esc(c)}</option>`).join("")}</select></div>
       <div class="party-grid" id="pg"></div>
     </div></div>`;
     const draw = () => {
       const q = $("#ps").value.toLowerCase(), c = $("#pc").value;
-      let list = ENT.p.filter((p) => (!c || p.sub === c) && (p.name + p.short + p.sub).toLowerCase().includes(q)).map((x) => ({ x, pct: P ? matchPct(myDist(P, x)) : null, conf: P ? conflictFor(x) : null }));
+      let list = ENT[era].filter((p) => (!c || (p.country || p.sub) === c) && (p.name + p.short + p.sub).toLowerCase().includes(q)).map((x) => ({ x, pct: P ? matchPct(myDist(P, x)) : null, conf: P ? conflictFor(x) : null }));
       if (P) list.sort((a, b) => b.pct - a.pct);
       $("#pg").innerHTML = list.map(({ x, pct, conf }) => { const ide = nearestTo(ENT.i, x.pos, 1)[0].x;
-        return `<a class="card party" href="#/compare/${P ? "me" : "-"}/${x.tok}">${avatar(x, "lg")}<div class="pt"><div class="nm">${esc(x.name)}</div><div class="rl">${flagImg(x.flag, "fl-s")} ${esc(x.sub)} · ${esc(x.short)}</div><p>${esc(x.note)}</p>${confTag(conf)}<span class="chip"><i style="background:${ide.color}"></i>${esc(ide.name)}</span></div>${pct !== null ? `<div class="pp">${pct}%<small>match</small></div>` : ""}</a>`; }).join("") || `<p class="muted">No parties found.</p>`;
+        return `<a class="card party" href="#/compare/${P ? "me" : "-"}/${x.tok}">${avatar(x, "lg")}<div class="pt"><div class="nm">${esc(x.name)}</div><div class="rl">${flagImg(x.flag, "fl-s")} ${esc(x.sub)} · ${esc(x.short)} ${era === "q" ? eraTag(x) : ""}</div><p>${esc(x.note)}</p>${confTag(conf)}<span class="chip"><i style="background:${ide.color}"></i>${esc(ide.name)}</span></div>${pct !== null ? `<div class="pp">${pct}%<small>match</small></div>` : ""}</a>`; }).join("") || `<p class="muted">No parties found.</p>`;
     };
-    $("#ps").oninput = draw; $("#pc").onchange = draw; draw();
+    $("#ps").oninput = draw; $("#pc").onchange = draw;
+    $("#pera").onclick = (e) => { if (!e.target.dataset.e) return; era = e.target.dataset.e; $("#pera").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === e.target)); draw(); };
+    draw();
   }
 
   function viewLearn() {
@@ -798,18 +817,18 @@
   function viewAtlas() {
     const you = store.get("pc_last", null);
     app.innerHTML = `<div class="page"><div class="wrap">
-      <section class="detail-hero"><span class="eyebrow">World atlas</span><h1>The political world, mapped</h1><p class="lead">${FIG.length} figures, ${PARTY.length} parties and ${CTRY.length + HIST.length} countries past and present, on any two of the five axes.${you ? " You're the blue dot." : ""}</p></section>
+      <section class="detail-hero"><span class="eyebrow">World atlas</span><h1>The political world, mapped</h1><p class="lead">${FIG.length} figures, ${PARTY.length + PAST.length} parties and ${CTRY.length + HIST.length} countries past and present, on any two of the five axes.${you ? " You're the blue dot." : ""}</p></section>
       <div class="card">
         <div class="plane-ctrl">${axisSelect("ax", 0)}${axisSelect("ay", 1)}
           <label class="toggle"><input type="checkbox" id="tf" checked/> Figures</label><label class="toggle"><input type="checkbox" id="tp"/> Parties</label>
-          <label class="toggle"><input type="checkbox" id="tc"/> Countries</label><label class="toggle"><input type="checkbox" id="th"/> History</label>
+          <label class="toggle"><input type="checkbox" id="tq"/> Old parties</label><label class="toggle"><input type="checkbox" id="tc"/> Countries</label><label class="toggle"><input type="checkbox" id="th"/> History</label>
           <label class="toggle"><input type="checkbox" id="ti"/> Ideologies</label>
           <select id="era"><option value="all">All eras</option><option value="present">Present</option><option value="past">Historical</option></select>
           <label class="toggle"><input type="checkbox" id="tl"/> Labels</label></div>
         <div style="max-width:820px;margin:0 auto" id="at-host"></div>
       </div>
       <section class="block"><div class="sec-head"><h2>Directory</h2><input class="search" id="fs" placeholder="Search…"/></div>
-        <div class="tabs" id="dfil"><button data-f="f" class="on">Figures</button><button data-f="p">Parties</button><button data-f="c">Countries</button><button data-f="h">History</button></div>
+        <div class="tabs" id="dfil"><button data-f="f" class="on">Figures</button><button data-f="p">Parties</button><button data-f="q">Past parties</button><button data-f="c">Countries</button><button data-f="h">History</button></div>
         <div class="people" id="dir"></div></section>
     </div></div>`;
     const draw = () => {
@@ -817,12 +836,13 @@
       const items = [];
       if ($("#tf").checked) items.push(...ENT.f.filter((f) => era === "all" || f.era === era).map((x) => L(x, lastName(x.name))));
       if ($("#tp").checked) items.push(...ENT.p.map((x) => L(x, x.short)));
+      if ($("#tq").checked) items.push(...ENT.q.map((x) => L(x, x.short)));
       if ($("#tc").checked) items.push(...ENT.c.map((x) => L(x, x.name)));
       if ($("#th").checked) items.push(...ENT.h.map((x) => L(x, x.name)));
       if ($("#ti").checked) items.push(...ENT.i.map((x) => L(x, x.name)));
       $("#at-host").innerHTML = plane("at", { xa: +$("#ax").value, ya: +$("#ay").value, items, you: you && stretch(you), size: 700 }); bindPlane("at", items);
     };
-    ["ax", "ay", "tf", "tp", "tc", "th", "ti", "era", "tl"].forEach((id) => ($("#" + id).onchange = draw)); draw();
+    ["ax", "ay", "tf", "tp", "tq", "tc", "th", "ti", "era", "tl"].forEach((id) => ($("#" + id).onchange = draw)); draw();
     let df = "f", q = "";
     const dir = () => {
       $("#dir").innerHTML = ENT[df].filter((x) => (x.name + (x.sub || "")).toLowerCase().includes(q)).map((x) => { const ide = nearestTo(ENT.i, x.pos, 1)[0].x;
@@ -856,7 +876,7 @@
           <p>Portraits and party logos load from Wikipedia and Wikimedia Commons; flags from flagcdn. Your answers, stances and religion stay in your browser. Share links and codes contain only your five scores and how many rounds you finished.</p>
         </div>
       </div>
-      <div class="credit"><img src="m3-logo.svg" alt="M3" width="28" height="28"/><span>Created by M3</span></div>
+      <div class="credit"><span class="m3-mark" role="img" aria-label="M3"></span><span>Created by M3</span></div>
     </div></div>`;
   }
 
@@ -867,6 +887,15 @@
       <div class="fake-form" aria-hidden="true"><input placeholder="Email address" disabled/><input placeholder="Password" type="password" disabled/><button class="btn" disabled>Sign in</button></div>
       <p class="muted">Until then, your progress is saved in this browser.</p><a class="btn primary" href="#/test">Continue the test</a>
     </div></div>`;
+  }
+
+  /* ───── Shared helpers for extension pages (js/pages.js, js/share.js) ───── */
+  window.PC = { Q, AXES, ENT, TOPICS, RELIGIONS, IDEO, FAM, GLOSS, SIMPLE, store, esc, clamp, cap, $, app, avatar, matchRow, personCard, nearestTo, nearestMe,
+    stretch, dist, matchPct, myDist, conflictFor, confTag, getEx, topicsOf, govBlock, plane, bindPlane, axisSelect, flagImg, flagSrc, toast, posColor,
+    fmtCode, decode, codeFromText, KIND_NAME, lastName, fingerprint, ring, eraTag, bipolar, relName, lvl, analysis };
+  function startMode(mode) {
+    if (S.pos > 0 && S.pos < TEST_LEN && !confirm(`You have a test in progress (${S.pos}/${TEST_LEN}). Start a new ${mode === "quick" ? "quick" : "full"} test instead?`)) { location.hash = "#/test"; return; }
+    resetAll(mode); location.hash = "#/test";
   }
 
   /* ───── Router ───── */
@@ -890,11 +919,15 @@
       case "about": viewAbout(); break;
       case "account": viewAccount(); break;
       case "extras": viewExtras(arg); break;
-      default: viewHome();
+      case "quick": startMode("quick"); return;
+      case "full": startMode("full"); return;
+      default: if (window.PC_ROUTES && window.PC_ROUTES[r]) window.PC_ROUTES[r](arg && decodeURIComponent(arg), arg2 && decodeURIComponent(arg2)); else viewHome();
     }
     const titles = { test: "Test", learn: "Ideologies", atlas: "World atlas", about: "About", account: "Account", results: "Your results", checkpoint: "Checkpoint", compare: "Compare", parties: "Parties", r: "Shared result", extras: "Your stances" };
-    document.title = titles[r] ? `${titles[r]} · Policompass` : "Policompass: find where you really stand";
+    const t2 = titles[r] || (window.PC_TITLES || {})[r];
+    document.title = t2 ? `${t2} · Policompass` : "Policompass: find where you really stand";
   }
   addEventListener("hashchange", route);
-  route();
+  // Extension pages load after this file, so wait for them before the first render.
+  if (document.readyState === "loading") addEventListener("DOMContentLoaded", route); else route();
 })();
